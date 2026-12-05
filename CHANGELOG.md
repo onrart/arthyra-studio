@@ -1,5 +1,10 @@
 # Değişiklik günlüğü
 
+## 18 Kasım 2026
+
+- Ana sayfaya Arthyra Studio site adı için `WebSite` yapılandırılmış verisi ve Güne Bir Söz'ün iki dilde gizlilik politikası ile kaynaklarına doğrudan bağlantılar eklendi.
+- Site haritasındaki ortak `lastmod` kaldırıldı. Dört canonical URL korunuyor.
+
 ## 9 Kasım 2026
 
 - Söz kataloğu dünya yazarlarıyla genişledi: 346 yazar, 2.688 söz (önce 141 / 1.910). Kaynaklar sayfası yeniden üretildi.

@@ -54,3 +54,32 @@ Yayın kapsamı bu site dosyaları ve kamuya açık logolardır. Mobil uygulaman
 ## 10 Kasım 2026 — Ana sayfada Osmanlı Seferi
 
 Ana sayfa iki projeyi tanıtıyor. generate.py ve docs/assets/site.css üzerinden Osmanlı Seferi kartı eklendi, oyun geliştirme aşamasında olarak gösteriliyor. Oyun özellikleri proje hafızası ve kaynak yapısı üzerinden kontrol edildi. Site üretimi ve ana sayfanın yerel bağlantı kontrolü geçti. GitHub Pages üzerinden b14730d ile yayımlandı. Canlı ana sayfa ve CSS HTTP 200 döndü; Osmanlı Seferi kartının HTML’de ve yeni stillerin CSS dosyasında olduğu doğrulandı.
+
+## 17 Kasım 2026 — Search Console kontrolü
+
+- Alan adı mülkünde tek gönderim var. `/sitemap.xml` için rapor 10 Kasım tarihli “Getirilemedi” ve 0 keşfedilen sayfa gösterdi. URL Denetimi canlı testinde tarama izni “Evet” ve sayfa getirme “Başarılı”. Canlı `sitemap.xml` dört HTTPS adresi içeriyor. Canlı `robots.txt` taramaya izin veriyor ve aynı haritayı gösteriyor. Site haritası raporunda başarılı işlenme henüz görülmedi.
+- Dizin raporunda ana sayfa ve XML dizinde. Üç dışlama HTTP ve www ana sayfa varyantlarına ait “Yönlendirmeli sayfa” kayıtları. HTTPS www adresinin ana adrese yönlendiği tarayıcıda doğrulandı.
+- Aynı gün kullanıcı isteğiyle mevcut alan adı mülkünde `https://arthyrastudio.info/sitemap.xml` bir kez yeniden gönderildi. Search Console kabulü doğrulandı ve gönderim tarihi 17 Kasım oldu. Gönderimden hemen sonraki raporda “Getirilemedi” ve 0 keşfedilen sayfa devam ediyordu. Son okuma tarihi ile keşfedilen sayfaları izle. İçerik sayfalarını ayrı URL Denetimi ile takip et.
+- Genel kontrol: Yeniden açılan Search Console raporunda harita hâlâ “Getirilemedi”, dizin özeti 2 dizinde ve 3 yönlendirmeli URL gösterdi. Performans raporunun seçili üç aylık görünümünde 0 gösterim ve 0 tıklama vardı. Canlı tarayıcıda ana sayfa ve üç içerik URL’si açıldı, canonical adresleri kendi HTTPS adresleriyle eşleşti. Ana sayfada `WebSite` yapılandırılmış verisi yok ve projeler ayrı tanıtım sayfalarına bağlanmıyor. `generate.py` site haritasında tek politika tarihini tüm URL’lerin `lastmod` değeri olarak kullanıyor. Bunlar geliştirme bulguları, haritanın okunamama nedeni doğrulanmadı.
+
+## 18 Kasım 2026 — Dizin takibi
+
+- Search Console Site Haritaları: 17 Kasım gönderimi hâlâ “Getirilemedi”, 0 keşfedilen sayfa. Performans görünümü 0 gösterim ve tıklama. Dizin özeti 13 Kasım verisiyle 2 dizinde ve 3 yönlendirmeli URL.
+- “Yönlendirmeli sayfa” doğrulamasında başarısız örnek `http://www.arthyrastudio.info/`. Tarayıcı aynı adresi beklenen `https://arthyrastudio.info/` adresine yönlendirdi. Doğrulama tekrarlanmadı.
+- URL Denetimi `/gunebirsoz/gizlilik/`, `/gunebirsoz/privacy/` ve `/gunebirsoz/kaynaklar/` için ilk kontrolde “URL Google tarafından bilinmiyor” gösterdi. Üçü de canlı Google testinde “Sayfa dizine eklenebilir” sonucunu verdi ve üçü için “Dizine eklenmesi istendi” onayı alındı. Google dizin sonucu bekleniyor.
+- `generate.py` ana sayfaya `WebSite` yapılandırılmış verisi ve üç içerik sayfasına doğrudan bağlantı ekliyor. `docs/sitemap.xml` dört canonical URL'yi artık ortak politika tarihi olmadan listeliyor. Yerel üretim sonrası XML ve HTML ayrıştırılarak dört URL, canonical bağlantıları, ana sayfadaki bağlantılar ve yapılandırılmış veri doğrulandı. Dosyalar GitHub Pages yayını bekliyor. Haritanın “Getirilemedi” durumunun nedeni doğrulanmadı.
+
+## 5 Aralık 2026 — Alan adı ve web erişimi
+
+- Genel DNS ve HTTPS istekleriyle doğrulandı: dört GitHub Pages A kaydı, www CNAME, Google MX/SPF/DKIM, DMARC p=none mevcut. Ana sayfa, Türkçe gizlilik, sitemap ve robots HTTP 200. HTTP/HTTPS ve www ana sayfa varyantları https://arthyrastudio.info/ adresine ulaşıyor. İlk yayındaki www önbellek sorunu bu kontrolde görülmedi.
+- Canlı ana sayfada WebSite yapılandırılmış verisi bulunmuyor; 18 Kasım yerel SEO değişiklikleri yayın beklemeye devam ediyor. Commit/push yapılmadı. Aynı gün sonraki Search Console denetimi aşağıda.
+- Alan adı hesap/fiyat ve yenileme denetimi özel ortak marka README dosyasında tutulur; fatura bilgilerini bu public depoya ekleme.
+- Squarespace DNS tablosu aynı gün canlı arayüzde doğrulandı. Web Sitesi sekmesinin “Squarespace Varsayılanlar” ön ayarı önerisi GitHub Pages kullanımına uygulanmadı; resmi GitHub DNS değerleriyle eşleşme ve kök/www HTTPS HTTP 200 yeniden kontrol edildi. Workspace e-posta kurulum durumu MX, SPF ve DKIM için “Tamamlandı” gösterdi. Kurulum/DNS ayarı değişikliği gerekmedi.
+
+## 5 Aralık 2026 — Search Console yeniden kontrolü
+
+- Site Haritaları raporu yenilendi: 17 Kasım gönderimi “Getirilemedi”, 0 keşfedilen sayfa. Ayrıntı sayfasında son okuma 17.11.2026, “Site haritası okunamadı”. Canlı sitemap HTTP 200 / application/xml, XML ayrıştırması başarılı, dört beklenen HTTPS içerik adresi mevcut. Robots taramaya izin veriyor ve aynı haritaya bağlanıyor. Okunamama nedeni henüz kanıtlanmadı.
+- 30 Kasım güncellemeli dizin raporu artık 4 dizinde, 4 dışarıda gösteriyor. Dizindeki adresler ana sayfa (21 Kasım taraması), kaynaklar ve İngilizce gizlilik (18 Kasım), sitemap.xml (10 Kasım). XML'in normal URL olarak dizinde görünmesi Site Haritaları raporunda başarıyla işlendiği anlamına gelmez.
+- Türkçe gizlilik “Tarandı - şu anda dizine eklenmiş değil”, son tarama 18 Kasım. URL Denetimi tarama/getirme/dizin iznini başarılı gösteriyor, beyan edilen canonical kendisi. 5 Aralık 15:48 canlı Google testinde “URL, Google tarafından kullanılabilir / Sayfa dizine eklenebilir”. Diğer üç dışlama yönlendirmeli sayfa; raporda eski doğrulama başarısız. Bu kontrolde yeniden doğrulama veya dizine ekleme isteği gönderilmedi.
+- Site adı kontrolü: canlı title “Arthyra Studio — Uygulamalar ve oyunlar”, og:site_name “Arthyra Studio”, canonical ana HTTPS adresi. WebSite JSON-LD hâlâ yerel değişiklikte, yayında bulunmuyor. Canlı sitemap tüm sayfalarda eski ortak lastmod=2026-11-04 taşıyor; bunun kaldırıldığı yerel dosya yayını bekliyor.
+- Seçili üç aylık performans görünümü 3 Aralık'a kadar 0 gösterim / 0 tıklama. Bu inceleme rapor ve canlı okuma kapsamındadır; yayın yapılmadı. Devam adımı mevcut yerel SEO değişikliklerini yetkili yayın kapsamında yayımlamak ve sonrasında harita işlenmesini tekrar kontrol etmek.
