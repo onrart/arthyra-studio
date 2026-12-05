@@ -1,5 +1,10 @@
 # Değişiklik günlüğü
 
+## 5 Aralık 2026
+
+- 18 Kasım'da hazırlanan site adı yapılandırılmış verisi, içerik bağlantıları ve sadeleştirilmiş site haritası GitHub Pages'e yayımlandı; canlı HTTP 200, JSON-LD ve XML doğrulandı.
+- Search Console site haritası yeniden gönderimi kabul etti. Gönderimden hemen sonra rapor eski okunamama durumunu koruyor; başarılı işlenme henüz doğrulanmadı.
+
 ## 18 Kasım 2026
 
 - Ana sayfaya Arthyra Studio site adı için `WebSite` yapılandırılmış verisi ve Güne Bir Söz'ün iki dilde gizlilik politikası ile kaynaklarına doğrudan bağlantılar eklendi.
