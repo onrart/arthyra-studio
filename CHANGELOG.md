@@ -1,5 +1,9 @@
 # Değişiklik günlüğü
 
+## 9 Aralık 2026
+
+- `generate.py`, Kuruşhane'nin Türkçe gizlilik politikasını üretir. URL site haritasına eklendi.
+
 ## 5 Aralık 2026
 
 - 18 Kasım'da hazırlanan site adı yapılandırılmış verisi, içerik bağlantıları ve sadeleştirilmiş site haritası GitHub Pages'e yayımlandı; canlı HTTP 200, JSON-LD ve XML doğrulandı.

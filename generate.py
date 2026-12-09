@@ -23,7 +23,8 @@ contact_en=(f'<a href="mailto:{escape(email)}">{escape(email)}</a>' if email els
 base=config['base_url'].rstrip('/')
 if not re.fullmatch(r'https://[a-z0-9.-]+(/[A-Za-z0-9._-]+)*',base):
     raise SystemExit('Invalid base_url')
-PAGES=['/','/gunebirsoz/gizlilik/','/gunebirsoz/privacy/','/gunebirsoz/kaynaklar/']
+KURUSHANE_POLICY='/kurushane/gizlilik/'
+PAGES=['/','/gunebirsoz/gizlilik/','/gunebirsoz/privacy/','/gunebirsoz/kaynaklar/',KURUSHANE_POLICY]
 POLICY_ALTERNATES=[('tr','/gunebirsoz/gizlilik/'),('en','/gunebirsoz/privacy/'),('x-default','/gunebirsoz/gizlilik/')]
 
 def seo(title,description,lang,path,alternates=()):
@@ -101,6 +102,32 @@ for lang,slug,sections in [('tr','gizlilik',tr),('en','privacy',en)]:
     page_title=f'Güne Bir Söz — {title} | Arthyra Studio'
     html=head(page_title,intro,'../../',lang,seo(page_title,intro,lang,f'/gunebirsoz/{slug}/',POLICY_ALTERNATES))+f"""<header class="wrap header">{brand('../../')}<nav class="language" aria-label="Language">{language}</nav></header><main class="wrap policy" id="main"><div class="policy-layout"><aside class="policy-index" aria-label="{'İçindekiler' if lang=='tr' else 'Contents'}"><strong>{'Bu sayfada' if lang=='tr' else 'On this page'}</strong>{toc}</aside><article><p class="eyebrow">Arthyra Studio / Güne Bir Söz</p><h1>{title}</h1><p class="lead">{intro}</p><div class="meta"><span>{date}</span><span>Android · com.onrart.gunlukalinti</span></div><div class="summary"><p>{summary}</p></div>{article}</article></div></main>"""+footer('../../',lang)
     (ROOT/f'docs/gunebirsoz/{slug}/index.html').write_text(html,encoding='utf-8')
+kurushane_title='Kuruşhane — Gizlilik Politikası | Arthyra Studio'
+kurushane_intro='Kuruşhane, harcama ve bütçe kayıtlarınızı cihazınızda tutar. Bu politika, cihazda tutulan kayıtları ve piyasa fiyatları için kurulan bağlantıları açıklar.'
+kurushane_policy=head(kurushane_title,kurushane_intro,'../../','tr',seo(kurushane_title,kurushane_intro,'tr',KURUSHANE_POLICY))+f"""
+<header class="wrap header">{brand('../../')}</header>
+<main class="wrap policy" id="main"><article class="sources">
+<p class="eyebrow">Arthyra Studio / Kuruşhane</p><h1>Gizlilik Politikası</h1>
+<p class="lead">{kurushane_intro}</p>
+<div class="meta"><span>Son güncelleme 9 Aralık 2026</span><span>Android · com.arthyrastudio.kurushane</span></div>
+<section aria-labelledby="kayitlar"><h2 id="kayitlar">Cihazda tutulan kayıtlar</h2>
+<p>Girdiğiniz kişi adları, hareketler, ödeme planları, kategori bütçeleri, varlık kayıtları ve uygulama tercihleri cihazınızdaki uygulama depolamasında saklanır. Uygulama hesabı, bulut eşitlemesi ve bu kayıtları alan bir Arthyra Studio sunucusu bulunmaz. Kuruşhane reklam veya uygulama içi analiz hizmeti kullanmaz.</p></section>
+<section aria-labelledby="fiyatlar"><h2 id="fiyatlar">Piyasa verileri için internet bağlantısı</h2>
+<p>Uygulama döviz ve değerli metal fiyatları için TCMB, Truncgil, Frankfurter ve gold-api hizmetlerine doğrudan bağlanır. Bu isteklerdeki döviz ve metal kodları sabittir. Kayıtlarınız, aramalarınız ve alış tarihleriniz fiyat isteklerine eklenmez. Hisse ve fon kodları ile elle girdiğiniz fiyatlar cihazda kalır.</p>
+<p>İsteği karşılayan hizmet IP adresinizi, isteğin zamanını ve bağlantının diğer teknik bilgilerini görebilir ve bu bilgileri kendi koşulları uyarınca işleyebilir.</p></section>
+<section aria-labelledby="cihaz"><h2 id="cihaz">Hatırlatmalar ve uygulama kilidi</h2>
+<p>Ödeme hatırlatmaları Android tarafından cihazda zamanlanır ve gösterilir. İsteğe bağlı uygulama kilidinde kimliği Android doğrular. Kuruşhane yalnız doğrulamanın sonucunu alır. Parmak izi, yüz verisi veya cihaz şifresi uygulamaya aktarılmaz.</p></section>
+<section aria-labelledby="yedek"><h2 id="yedek">Dışa aktarma ve kayıtları silme</h2>
+<p>Android’in otomatik uygulama yedeklemesi kapalıdır. Kayıtlarınızı cihazda oluşturulan parolalı bir yedek dosyasına veya hareketleri korumasız bir CSV dosyasına aktarabilirsiniz. Paylaşımı siz başlatırsınız ve dosyanın gideceği yeri Android’in paylaşım menüsünden siz seçersiniz. Seçtiğiniz hizmet dosyayı kendi koşullarına göre işleyebilir.</p>
+<p>Kayıtları uygulama içinden silebilirsiniz. Android ayarlarından uygulama verilerini temizlediğinizde veya uygulamayı kaldırdığınızda cihazdaki uygulama kayıtları silinir. Dışa aktardığınız dosyaları, sakladığınız konumlardan ayrıca silebilirsiniz.</p></section>
+<section aria-labelledby="iletisim"><h2 id="iletisim">Yayıncı ve iletişim</h2>
+<p>Yayıncı Arthyra Studio’dur. Gizlilik soruları için {contact} adresine yazabilirsiniz. Yazmayı seçerseniz e-posta adresiniz ve mesajınız talebinizi yanıtlamak için işlenir ve talebin takibi için gereken süre boyunca saklanabilir.</p>
+<p>Bu politika GitHub Pages üzerinde barındırılır. GitHub, sayfayı ziyaret ettiğinizde oluşan bağlantı bilgilerini kendi gizlilik koşullarına göre işleyebilir. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik açıklaması</a>.</p></section>
+</article></main>"""+footer('../../')
+kurushane_path=ROOT/'docs/kurushane/gizlilik'
+kurushane_path.mkdir(parents=True,exist_ok=True)
+(kurushane_path/'index.html').write_text(kurushane_policy,encoding='utf-8')
+
 # Attribution page for the quote catalog (CC BY-SA 4.0 §3(a)(2): a linked resource with the credits).
 # The app links here from Ayarlar instead of showing the Vikisöz credit on every quote card.
 from urllib.parse import quote as urlquote
