@@ -53,7 +53,7 @@ Yayın kapsamı bu site dosyaları ve kamuya açık logolardır. Mobil uygulaman
 
 ## 10 Kasım 2026 — Ana sayfada Osmanlı Seferi
 
-Ana sayfa iki projeyi tanıtıyor. generate.py ve docs/assets/site.css üzerinden Osmanlı Seferi kartı eklendi, oyun geliştirme aşamasında olarak gösteriliyor. Oyun özellikleri proje hafızası ve kaynak yapısı üzerinden kontrol edildi. Site üretimi ve ana sayfanın yerel bağlantı kontrolü geçti. GitHub Pages üzerinden b14730d ile yayımlandı. Canlı ana sayfa ve CSS HTTP 200 döndü; Osmanlı Seferi kartının HTML’de ve yeni stillerin CSS dosyasında olduğu doğrulandı.
+(Geçmiş kayıt; kart 10 Aralık 2026'da kaldırıldı.) Ana sayfa iki projeyi tanıtıyordu. generate.py ve docs/assets/site.css üzerinden Osmanlı Seferi kartı eklendi, oyun geliştirme aşamasında olarak gösteriliyor. Oyun özellikleri proje hafızası ve kaynak yapısı üzerinden kontrol edildi. Site üretimi ve ana sayfanın yerel bağlantı kontrolü geçti. GitHub Pages üzerinden b14730d ile yayımlandı. Canlı ana sayfa ve CSS HTTP 200 döndü; Osmanlı Seferi kartının HTML’de ve yeni stillerin CSS dosyasında olduğu doğrulandı.
 
 ## 17 Kasım 2026 — Search Console kontrolü
 
@@ -89,3 +89,11 @@ Ana sayfa iki projeyi tanıtıyor. generate.py ve docs/assets/site.css üzerinde
 - Kullanıcının yayın talebiyle `35e719b` main'e gönderildi. `generate.py --publish`, dört XML adresi ve canonical eşleşmesi, WebSite JSON-LD ayrıştırması ve diff kontrolü geçti. Ana sayfa ile sitemap HTTP 200; canlı ana sayfada Arthyra Studio WebSite verisi, canlı haritada dört URL ve eski ortak lastmod'un kaldırılması doğrulandı.
 - Search Console “Site haritası başarıyla gönderildi” onayı verdi, gönderim tarihi 5 Aralık oldu. Hemen sonraki tabloda “Getirilemedi / Bilinmiyor / 0” devam ediyor; Google'ın haritayı başarılı işlediği henüz doğrulanmadı. Tekrarlı gönderim yerine sonraki okuma tarihi ve durum değişimi izlenmeli.
 - Ana sayfa ve Türkçe gizlilik sayfası için ayrı ayrı “Dizine eklenmesi istendi” onayı alındı. Site adı seçimi, Türkçe sayfanın dizine alınması ve harita işlenme hatasının giderilmesi henüz Google sonucunda doğrulanmış değildir.
+
+## 10 Aralık 2026 — Ana sayfada Kuruşhane (yerel, yayımlanmadı)
+
+- Osmanlı Seferi kartı yerine Kuruşhane kartı; ayrıntı CHANGELOG'da. Yerel önizlemede masaüstü/mobil görsel kontrol yapıldı. Commit/push Onur onayı bekliyor; yayından sonra canlı ana sayfada kart ve alt bilgi bağlantıları kontrol edilmeli.
+
+## 9 Aralık 2026 — Kuruşhane gizlilik politikası
+
+- Onur onayıyla `8abac32` main'e gönderildi. `generate.py` yeni Türkçe politika ve sitemap satırını üretti. HTML canonical, tek başlık, yerel kaynak yolları ve destek adresi doğrulandı. [Canlı politika](https://arthyrastudio.info/kurushane/gizlilik/) HTTP 200 ve canlı sitemap URL eşleşmesi doğrulandı. Play Console URL alanı kaydedildi. Mobil paket ve Google incelemesi Kuruşhane'nin güncel durum dosyasında izlenir.

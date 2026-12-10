@@ -1,5 +1,11 @@
 # Değişiklik günlüğü
 
+## 10 Aralık 2026
+
+- Ana sayfada Osmanlı Seferi kartı kaldırıldı, yerine Kuruşhane kartı geldi (simge `docs/assets/kurushane-icon.png` 144 px, `../harcama-takibi/design/icon/kurushane-icon-512.png`'den; örnek verili aylık özet kartı `.ledger-sample`). Meta açıklama, bölüm başlığı ("Uygulamalarımız") ve iki uygulamanın durum satırı ("Google Play'de kapalı testte") güncellendi.
+- Alt bilgiye ve 404 sayfasına Kuruşhane gizlilik bağlantısı eklendi. Uygulama kartındaki ikincil bağlantılar arasında boşluk yoktu ("Privacy policyKaynaklar…"); `.app .actions` ile düzeltildi. Kullanılmayan `.game` CSS'i silindi.
+- Doğrulama: `python generate.py`, yerel önizlemede masaüstü ve 375 px görünüm, konsol hatası yok. Yayımlanmadı.
+
 ## 9 Aralık 2026
 
 - `generate.py`, Kuruşhane'nin Türkçe gizlilik politikasını üretir. URL site haritasına eklendi.
