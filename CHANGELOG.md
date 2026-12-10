@@ -2,6 +2,7 @@
 
 ## 10 Aralık 2026
 
+- Güne Bir Söz (`/gunebirsoz/`) ve Kuruşhane (`/kurushane/`) için özellikleri, uygulamadan ekran görüntülerini, destek ve gizlilik bağlantılarını içeren ayrı sayfalar eklendi. Ana sayfa iki ürüne doğrudan bağlanıyor, site haritası yedi canonical URL içeriyor.
 - Ana sayfada Osmanlı Seferi kartı kaldırıldı, yerine Kuruşhane kartı geldi (simge `docs/assets/kurushane-icon.png` 144 px, `../harcama-takibi/design/icon/kurushane-icon-512.png`'den; örnek verili aylık özet kartı `.ledger-sample`). Meta açıklama, bölüm başlığı ("Uygulamalarımız") ve iki uygulamanın durum satırı ("Google Play'de kapalı testte") güncellendi.
 - Alt bilgiye ve 404 sayfasına Kuruşhane gizlilik bağlantısı eklendi. Uygulama kartındaki ikincil bağlantılar arasında boşluk yoktu ("Privacy policyKaynaklar…"); `.app .actions` ile düzeltildi. Kullanılmayan `.game` CSS'i silindi.
 - Doğrulama: `python generate.py`, yerel önizlemede masaüstü ve 375 px görünüm, konsol hatası yok. `1015dde` ile yayımlandı, canlıda doğrulandı.

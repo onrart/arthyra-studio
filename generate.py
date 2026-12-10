@@ -26,7 +26,7 @@ base=config['base_url'].rstrip('/')
 if not re.fullmatch(r'https://[a-z0-9.-]+(/[A-Za-z0-9._-]+)*',base):
     raise SystemExit('Invalid base_url')
 KURUSHANE_POLICY='/kurushane/gizlilik/'
-PAGES=['/','/gunebirsoz/gizlilik/','/gunebirsoz/privacy/','/gunebirsoz/kaynaklar/',KURUSHANE_POLICY]
+PAGES=['/','/gunebirsoz/','/kurushane/','/gunebirsoz/gizlilik/','/gunebirsoz/privacy/','/gunebirsoz/kaynaklar/',KURUSHANE_POLICY]
 POLICY_ALTERNATES=[('tr','/gunebirsoz/gizlilik/'),('en','/gunebirsoz/privacy/'),('x-default','/gunebirsoz/gizlilik/')]
 
 def seo(title,description,lang,path,alternates=()):
@@ -55,12 +55,95 @@ home=head(home_title,home_desc,extra=seo(home_title,home_desc,'tr','/')+f'<scrip
 <div class="dark"><header class="wrap header">{brand()}<nav class="nav" aria-label="Ana menü"><a href="#uygulamalar">Projeler</a><a href="gunebirsoz/gizlilik/">Gizlilik</a><a href="#iletisim">İletişim</a></nav></header></div>
 <main id="main"><div class="dark"><section class="wrap hero"><div><p class="eyebrow">Bağımsız uygulama stüdyosu</p><h1>İyi fikirler,<br><em>gündelik hayatın</em><br>içinde.</h1><p class="intro">Ücretsiz uygulamalar ve oyunlar geliştiriyoruz. Sade, özenli ve kullanması keyifli deneyimler için.</p><a class="arrowlink" href="#uygulamalar">Projelerimizi keşfedin <span aria-hidden="true">↘</span></a></div><div class="hero-mark" aria-hidden="true"><img src="assets/arthyra-icon.png" width="512" height="512" alt=""></div></section></div>
 <section class="wrap section" id="uygulamalar"><div class="section-head"><div><p class="eyebrow">Projelerimiz</p><h2>Uygulamalarımız</h2></div><p>Günlük alıntılar için Güne Bir Söz, harcama ve bütçe takibi için Kuruşhane.</p></div>
-<article class="app"><div><div class="app-header"><img src="assets/gunebirsoz-icon.png" width="72" height="72" alt="Güne Bir Söz simgesi"><div><h3>Güne Bir Söz</h3><p>Ücretsiz · Android · Google Play’de kapalı testte</p></div></div><p>Günün alıntısını oku, sevdiklerini sakla ve hatırlatma saatini kendin seç. Cihazındaki koleksiyon internetsiz de yanında; bağlantı olduğunda Türkçe Vikisöz’den derlediğimiz kataloğu yenileyebilirsin.</p><ul class="features"><li>Günlük alıntılar</li><li>Favori koleksiyonu</li><li>Yerel hatırlatmalar</li><li>Ana ekran widget’ı</li></ul><div class="actions"><a class="button" href="gunebirsoz/gizlilik/">Gizlilik politikası</a><a href="gunebirsoz/privacy/" lang="en">Privacy policy</a><a href="gunebirsoz/kaynaklar/">Kaynaklar ve lisans</a></div></div><div class="quote-sample"><p class="small">Bir alıntı, kısa bir mola</p><blockquote>“Sevelim sevilelim<br>Dünya kimseye kalmaz.”</blockquote><cite>Yunus Emre</cite><p class="quote-caption">Uygulamadaki başlangıç koleksiyonundan bir örnek.</p></div></article>
-<article class="app kurushane" id="kurushane" aria-labelledby="kurushane-baslik"><div><div class="app-header"><img src="assets/kurushane-icon.png" width="72" height="72" alt="Kuruşhane simgesi"><div><h3 id="kurushane-baslik">Kuruşhane</h3><p>Ücretsiz · Android · Google Play’de kapalı testte</p></div></div><p>Harcamalarını kaydet, aylık bütçeni planla ve yaklaşan ödemelerini gör. Hesap açman gerekmez; kayıtların telefonunda kalır. Her kuruş yerli yerinde.</p><ul class="features"><li>Harcama ve bütçe takibi</li><li>Ödeme hatırlatmaları</li><li>Ortak harcama paylaşımı</li><li>Ana ekran widget’ı</li></ul><div class="actions"><a class="button" href="kurushane/gizlilik/">Gizlilik politikası</a></div></div><div class="ledger-sample" aria-hidden="true"><p class="small">Aralık · Net harcama</p><p class="ledger-total">₺8.420,50</p><div class="ledger-bar"><span style="width:68%"></span></div><p class="ledger-note">Bütçenin %68’i kullanıldı</p><ul class="ledger-list"><li><span>15 Ara</span><span>Müzik aboneliği</span><span>₺59,99</span></li><li><span>20 Ara</span><span>İnternet faturası</span><span>₺450,00</span></li><li><span>25 Ara</span><span>Kira payı</span><span>₺6.000,00</span></li></ul><p class="quote-caption">Örnek verilerle hazırlanmış bir görünüm.</p></div></article></section>
+<article class="app"><div><div class="app-header"><img src="assets/gunebirsoz-icon.png" width="72" height="72" alt="Güne Bir Söz simgesi"><div><h3>Güne Bir Söz</h3><p>Ücretsiz · Android · Google Play’de kapalı testte</p></div></div><p>Günün alıntısını oku, sevdiklerini sakla ve hatırlatma saatini kendin seç. Cihazındaki koleksiyon internetsiz de yanında; bağlantı olduğunda Türkçe Vikisöz’den derlediğimiz kataloğu yenileyebilirsin.</p><ul class="features"><li>Günlük alıntılar</li><li>Favori koleksiyonu</li><li>Yerel hatırlatmalar</li><li>Ana ekran widget’ı</li></ul><div class="actions"><a class="button" href="gunebirsoz/">Uygulamayı incele</a><a href="gunebirsoz/gizlilik/">Gizlilik politikası</a><a href="gunebirsoz/privacy/" lang="en">Privacy policy</a><a href="gunebirsoz/kaynaklar/">Kaynaklar ve lisans</a></div></div><div class="quote-sample"><p class="small">Bir alıntı, kısa bir mola</p><blockquote>“Sevelim sevilelim<br>Dünya kimseye kalmaz.”</blockquote><cite>Yunus Emre</cite><p class="quote-caption">Uygulamadaki başlangıç koleksiyonundan bir örnek.</p></div></article>
+<article class="app kurushane" id="kurushane" aria-labelledby="kurushane-baslik"><div><div class="app-header"><img src="assets/kurushane-icon.png" width="72" height="72" alt="Kuruşhane simgesi"><div><h3 id="kurushane-baslik">Kuruşhane</h3><p>Ücretsiz · Android · Google Play’de kapalı testte</p></div></div><p>Harcamalarını kaydet, aylık bütçeni planla ve yaklaşan ödemelerini gör. Hesap açman gerekmez; kayıtların telefonunda kalır. Her kuruş yerli yerinde.</p><ul class="features"><li>Harcama ve bütçe takibi</li><li>Ödeme hatırlatmaları</li><li>Ortak harcama paylaşımı</li><li>Ana ekran widget’ı</li></ul><div class="actions"><a class="button" href="kurushane/">Uygulamayı incele</a><a href="kurushane/gizlilik/">Gizlilik politikası</a></div></div><div class="ledger-sample" aria-hidden="true"><p class="small">Aralık · Net harcama</p><p class="ledger-total">₺8.420,50</p><div class="ledger-bar"><span style="width:68%"></span></div><p class="ledger-note">Bütçenin %68’i kullanıldı</p><ul class="ledger-list"><li><span>15 Ara</span><span>Müzik aboneliği</span><span>₺59,99</span></li><li><span>20 Ara</span><span>İnternet faturası</span><span>₺450,00</span></li><li><span>25 Ara</span><span>Kira payı</span><span>₺6.000,00</span></li></ul><p class="quote-caption">Örnek verilerle hazırlanmış bir görünüm.</p></div></article></section>
 <section class="wrap section" id="yaklasim"><p class="eyebrow">Yaklaşımımız</p><div class="principles"><div><span class="number">01 / ERİŞİLEBİLİR</span><h3>Herkes için ücretsiz.</h3><p>Uygulamalarımızı ücretsiz sunuyoruz. İyi bir deneyime ulaşmak kolay olsun istiyoruz.</p></div><div><span class="number">02 / SADE</span><h3>İşe yarayan ayrıntılar.</h3><p>Güne Bir Söz’de favorilerini saklayabilir, bildirim saatini seçebilir ve alıntıları paylaşabilirsin.</p></div><div><span class="number">03 / ŞEFFAF</span><h3>Ne yaptığımız açık.</h3><p>Her uygulamanın veri kullanımını kendi gizlilik sayfasında anlatıyoruz. Bilgiler doğrudan okunabilir, giriş gerekmez.</p></div></div></section>
 <section class="wrap contact" id="iletisim"><div><p class="eyebrow">İletişim</p><h2>Bir fikrin veya sorun mu var?</h2><p>Uygulamalar ve gizlilik konuları için bize ulaşabilirsin.</p></div><div class="contact-address">{contact}</div></section></main>
 """+footer()
 (ROOT/'docs/index.html').write_text(home,encoding='utf-8')
+
+product_css = ROOT / 'docs/assets/product.css'
+product_css_version = hashlib.sha256(product_css.read_bytes()).hexdigest()[:10]
+
+
+def write_product(slug, name, category, description, features, screenshots, resource_links=()):
+    title = f'{name} — {category} | Arthyra Studio'
+    path = f'/{slug}/'
+    stylesheet = f'<link rel="stylesheet" href="../assets/product.css?v={product_css_version}">'
+    shots = '\n'.join(
+        f'<img src="../assets/{slug}-{filename}.webp" width="576" height="1024" alt="{escape(alt)}">'
+        for filename, alt in screenshots
+    )
+    feature_cards = '\n'.join(
+        f'<li><h3>{escape(heading)}</h3><p>{escape(detail)}</p></li>' for heading, detail in features
+    )
+    links = ' '.join(
+        f'<a href="{escape(url)}">{escape(label)}</a>'
+        for url, label in (('gizlilik/', 'Gizlilik politikası'), *resource_links)
+    )
+    html = head(title, description, '../', extra=seo(title, description, 'tr', path) + stylesheet)
+    html += f"""
+<div class="dark"><header class="wrap header">{brand('../')}<nav class="nav" aria-label="Ana menü"><a href="../#uygulamalar">Uygulamalar</a><a href="#destek">Destek</a></nav></header></div>
+<main id="main" class="product product--{slug}">
+  <div class="dark">
+    <section class="wrap product-hero" aria-labelledby="urun-adi">
+      <div class="product-copy">
+        <img class="product-icon" src="../assets/{slug}-icon.png" width="62" height="62" alt="">
+        <h1 id="urun-adi">{escape(name)}</h1>
+        <p class="product-category">{escape(category)}</p>
+        <p class="intro">{escape(description)}</p>
+        <p class="product-status">Ücretsiz · Android · Google Play’de kapalı testte</p>
+        <a class="button product-button" href="#ozellikler">Özellikleri keşfet <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="product-preview">
+        <div class="product-screens">{shots}</div>
+        <figcaption>Uygulama ekranları{ ' · Örnek veriler' if slug == 'kurushane' else ''}</figcaption>
+      </figure>
+    </section>
+  </div>
+  <section class="wrap section product-details" id="ozellikler" aria-labelledby="ozellik-baslik">
+    <h2 id="ozellik-baslik">Uygulamada neler var?</h2>
+    <ul class="product-features">{feature_cards}</ul>
+  </section>
+  <section class="wrap contact product-help" id="destek" aria-labelledby="destek-baslik">
+    <div><h2 id="destek-baslik">Destek ve gizlilik</h2><p>Soru ve geri bildirimler için {contact}</p></div>
+    <nav aria-label="Uygulama kaynakları">{links}</nav>
+  </section>
+</main>
+"""
+    (ROOT / f'docs/{slug}/index.html').write_text(html + footer('../'), encoding='utf-8')
+
+
+write_product(
+    'gunebirsoz', 'Güne Bir Söz', 'Günlük alıntılar ve Android widget',
+    'Her gün yeni bir alıntı oku. Sevdiğin sözleri sakla, yazarları keşfet ve hatırlatma saatini kendin seç.',
+    [
+        ('Günün sözü', 'Her gün değişen bir alıntıyla başla. Yazar, söz veya eser adına göre arama yap.'),
+        ('Favori koleksiyonu', 'Sevdiğin sözleri favorilerine ekle, dilediğinde yeniden oku.'),
+        ('Günlük hatırlatma', 'Bildirim saatini seç. Hatırlatmalar telefonunda planlanır.'),
+        ('Ana ekran widget’ı', 'Günün sözünü uygulamayı açmadan Android ana ekranında gör.'),
+        ('Çevrimdışı okuma', 'Cihazındaki koleksiyonu internetsiz oku. Bağlandığında Türkçe Vikisöz’den derlenen kataloğu güncelle.'),
+        ('Metin ve hikâye paylaşımı', 'Alıntıyı metin olarak paylaş veya seçtiğin temayla bir hikâye görseli oluştur.'),
+    ],
+    [('gunun-sozu', 'Güne Bir Söz uygulamasında Bugün ekranı ve günün alıntısı'),
+     ('kesfet', 'Güne Bir Söz uygulamasında Keşfet ekranı ve yazar listesi')],
+    [('kaynaklar/', 'Kaynaklar ve lisans'), ('privacy/', 'Privacy policy (English)')],
+)
+
+write_product(
+    'kurushane', 'Kuruşhane', 'Kişisel bütçe ve harcama takibi',
+    'Harcamalarını kaydet, aylık bütçeni planla ve yaklaşan ödemelerini gör. Hesap açman gerekmez. Kayıtların telefonunda kalır.',
+    [
+        ('Harcama ve bütçe', 'Harcamalarını ve iadelerini kaydet. Kategori bütçeleri belirle, aylık toplamları gör.'),
+        ('Abonelik ve ödemeler', 'Fatura, taksit ve abonelikleri planla. Yaklaşan ödemeler için hatırlatma ayarla.'),
+        ('Ortak harcamalar', 'Aile veya ev arkadaşların için cihazında profiller oluştur, harcamayı paylaştır.'),
+        ('Ana ekran widget’ı', 'Bu ayki harcamanı ve sıradaki ödemeleri ana ekrandan takip et.'),
+        ('Birikim takibi', 'Varlıklarını kaydet, maliyet ve değerlerini karşılaştır. Hisse ve fon fiyatlarını kendin girebilirsin.'),
+        ('CSV ve şifreli yedek', 'Hareketleri CSV ile içe veya dışa aktar. Cihaz değiştirirken kayıtlarını parolalı yedekle taşı.'),
+    ],
+    [('genel-bakis', 'Kuruşhane genel bakış ekranında örnek harcamalar ve aylık bütçe'),
+     ('odemeler', 'Kuruşhane ödeme ekranında örnek faturalar ve abonelikler')],
+)
 
 tr=[
 ('kapsam','1. Kapsam ve yayıncı', """<p>Bu politika, Arthyra Studio tarafından geliştirilen <strong>Güne Bir Söz</strong> Android uygulamasının veri kullanımını açıklar. Uygulama günlük alıntılar, favoriler, isteğe bağlı yerel bildirimler, ana ekran widget’ı ve paylaşım özellikleri sunar.</p><p>Uygulama içinde hesap oluşturulmaz; ad, telefon veya e-posta girilmesi istenmez. Uygulama reklam veya kullanıcı davranışını izleyen analitik araçları kullanmaz. Bu açıklama 1.1.1 ve 1.1.2 sürümlerinin özelliklerine göre hazırlanmıştır; sürümler arasındaki fark ilgili bölümde belirtilir.</p>"""),
@@ -156,4 +239,4 @@ notfound=head('Sayfa bulunamadı | Arthyra Studio','Aradığın sayfa bulunamad�
 urls='\n'.join(f'  <url><loc>{base}{path}</loc></url>' for path in PAGES)
 (ROOT/'docs/sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',encoding='utf-8')
 (ROOT/'docs/robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n',encoding='utf-8')
-print('Generated home, Turkish/English privacy, sources, 404, sitemap and robots. Contact:', 'ready' if email else 'awaiting user address')
+print('Generated home, product pages, privacy, sources, 404, sitemap and robots. Contact:', 'ready' if email else 'awaiting user address')
