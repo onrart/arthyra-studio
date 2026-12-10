@@ -1,6 +1,6 @@
 # Arthyra Studio — geliştirici ve gizlilik sitesi
 
-GitHub Pages için buildless HTML/CSS sitesi. Yayıncı Arthyra Studio; ana sayfa Güne Bir Söz ve Kuruşhane'yi tanıtır (Osmanlı Seferi kartı 10 Aralık 2026'da kaldırıldı). Kart içerikleri `generate.py` içinde; `docs/index.html`'i elle düzenleme. Mobil uygulama kaynakları bu depoya kopyalanmaz.
+GitHub Pages için buildless HTML/CSS sitesi. Yayıncı Arthyra Studio; ana sayfa Güne Bir Söz ve Kuruşhane'yi tanıtır (Osmanlı Seferi kartı 10 Aralık 2026'da kaldırıldı). Kart içerikleri `generate.py` içinde; `docs/index.html`'i elle düzenleme. CSS bağlantısı `?v=` içerik özeti taşır (`CSS_VERSION`); `site.css`'i değiştirince `generate.py`'yi yeniden çalıştır, yoksa sayfalar eski özeti gösterir. Mobil uygulama kaynakları bu depoya kopyalanmaz.
 
 - `site.json`: genel site adresi, kullanıcı tarafından seçilecek herkese açık destek e-postası, politika tarihi.
 - `generate.py`: ana sayfa, TR/EN gizlilik HTML'leri, `404.html`, `sitemap.xml` ve `robots.txt` üretir. Canonical, hreflang ve Open Graph adresleri `site.json` `base_url`'den gelir; sayfa içi bağlantılar göreli (404 hariç: her yolda sunulduğu için kökten mutlak).

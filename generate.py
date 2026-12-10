@@ -1,9 +1,11 @@
 from pathlib import Path
 from html import escape
-import argparse,json,re
+import argparse,json,re,hashlib
 from datetime import date as Date
 
 ROOT=Path(__file__).resolve().parent
+# CSS adresi içerik özetini taşır: GitHub Pages 10 dk önbellekler, değişen stil eski sürümle görünmesin.
+CSS_VERSION=hashlib.sha256((ROOT/'docs/assets/site.css').read_bytes()).hexdigest()[:10]
 parser=argparse.ArgumentParser(description='Build Arthyra Studio static pages.')
 parser.add_argument('--publish',action='store_true',help='Reject an unfinished contact address before publication.')
 args=parser.parse_args()
@@ -37,7 +39,7 @@ def seo(title,description,lang,path,alternates=()):
             f'<meta property="og:image:alt" content="Arthyra Studio"><meta property="og:locale" content="{"en_US" if lang=="en" else "tr_TR"}"><meta name="twitter:card" content="summary_large_image">')
 
 def head(title,description,prefix='',lang='tr',extra=''):
-    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description)}"><meta name="theme-color" content="#222724"><link rel="icon" type="image/png" href="{prefix}assets/arthyra-icon.png"><link rel="stylesheet" href="{prefix}assets/site.css">{extra}</head><body>{draft}<a class="skip" href="#main">{'Skip to content' if lang=='en' else 'İçeriğe geç'}</a>"""
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description)}"><meta name="theme-color" content="#222724"><link rel="icon" type="image/png" href="{prefix}assets/arthyra-icon.png"><link rel="stylesheet" href="{prefix}assets/site.css?v={CSS_VERSION}">{extra}</head><body>{draft}<a class="skip" href="#main">{'Skip to content' if lang=='en' else 'İçeriğe geç'}</a>"""
 
 def brand(prefix=''):
     return f'<a class="brand" href="{prefix or "./"}" aria-label="Arthyra Studio"><img src="{prefix}assets/arthyra-icon.png" width="43" height="43" alt="">Arthyra <span>Studio</span></a>'

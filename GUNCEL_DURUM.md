@@ -90,9 +90,9 @@ Yayın kapsamı bu site dosyaları ve kamuya açık logolardır. Mobil uygulaman
 - Search Console “Site haritası başarıyla gönderildi” onayı verdi, gönderim tarihi 5 Aralık oldu. Hemen sonraki tabloda “Getirilemedi / Bilinmiyor / 0” devam ediyor; Google'ın haritayı başarılı işlediği henüz doğrulanmadı. Tekrarlı gönderim yerine sonraki okuma tarihi ve durum değişimi izlenmeli.
 - Ana sayfa ve Türkçe gizlilik sayfası için ayrı ayrı “Dizine eklenmesi istendi” onayı alındı. Site adı seçimi, Türkçe sayfanın dizine alınması ve harita işlenme hatasının giderilmesi henüz Google sonucunda doğrulanmış değildir.
 
-## 10 Aralık 2026 — Ana sayfada Kuruşhane (yerel, yayımlanmadı)
+## 10 Aralık 2026 — Ana sayfada Kuruşhane (yayında)
 
-- Osmanlı Seferi kartı yerine Kuruşhane kartı; ayrıntı CHANGELOG'da. Yerel önizlemede masaüstü/mobil görsel kontrol yapıldı. Commit/push Onur onayı bekliyor; yayından sonra canlı ana sayfada kart ve alt bilgi bağlantıları kontrol edilmeli.
+- Osmanlı Seferi kartı yerine Kuruşhane kartı; ayrıntı CHANGELOG'da. Onur onayıyla `1015dde` main'e gönderildi; 12.42'de canlıda: ana sayfada `id="kurushane"` var, "Osmanlı" geçmiyor, iki Kuruşhane gizlilik bağlantısı, `/`, simge, CSS, `/kurushane/gizlilik/`, `/404.html` HTTP 200; canlı sayfa tarayıcıda görsel olarak kontrol edildi.
 
 ## 9 Aralık 2026 — Kuruşhane gizlilik politikası
 
