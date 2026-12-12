@@ -1,7 +1,7 @@
 ## 12 Aralık 2026 — Birleşik Güne Bir Söz kataloğu (yerel)
 
 - Kaynak/lisans sayfası v3 birleşik havuzunu gösteriyor: 1.340 kalite incelemesinden kalmış Vikisöz alıntısı + 1.000 kaynaklı eser alıntısı, toplam 2.340 ve 73 eser. v1 uyumluluk dosyası 1.340'a filtrelendi; eski havuzdan çıkarılan 1.348 kayıt artık bu uç noktada sunulmuyor. v2 önceki uygulamalar için korunuyor.
-- Yerel `generate.py --publish` başarılı. Site deposuna gönderim ve canlı doğrulama bekliyor.
+- Yerel `generate.py --publish` başarılı; commit `dbe7909` main’e gönderildi. Canlı HTTPS yayılımı bu oturumda doğrulanamadı.
 
 # Değişiklik günlüğü
 
