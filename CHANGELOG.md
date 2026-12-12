@@ -1,5 +1,14 @@
 # Değişiklik günlüğü
 
+## 12 Aralık 2026 — Güne Bir Söz editoryal kataloğu
+
+- Kaynak/çeviri/kullanım incelemesi üretici koşullarını geçen 1.000 alıntı `docs/gunebirsoz/sozler-v2.json` dosyasına eklendi. Dört eserdeki 91 kayıt ek ülke/kullanım incelemesi beklediği için katalog dışında tutuldu.
+- `generate.py --publish` ile Güne Bir Söz kaynaklar sayfası, v2 kataloğunun 73 eser kaydını, tarihî baskıları ve kullanım dayanaklarını gösteriyor. v1 kataloğu ve atıf bölümü korundu. Yerel dosya doğrulaması tamamlandı; canlı HTTPS kontrolü yayın sonrası yapılacak.
+
+## 11 Aralık 2026
+
+- Güne Bir Söz kaynaklar sayfası, editoryal katalog bulunduğunda eser, baskı ve kullanım dayanağını listeler. Gizlilik metni, bağlantı açıldığında tarayıcının ilgili kaynak sitesine bağlandığını açıklar. Yerel üretim doğrulandı. V2 kataloğu henüz yayımlanmadı.
+
 ## 10 Aralık 2026
 
 - Güne Bir Söz (`/gunebirsoz/`) ve Kuruşhane (`/kurushane/`) için özellikleri, uygulamadan ekran görüntülerini, destek ve gizlilik bağlantılarını içeren ayrı sayfalar eklendi. Ana sayfa iki ürüne doğrudan bağlanıyor, site haritası yedi canonical URL içeriyor.

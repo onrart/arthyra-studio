@@ -8,6 +8,10 @@
 - Eski `https://onrart.github.io/arthyra-studio/...` adresleri GitHub tarafından yeni alan adına yönlendirilir (GitHub Pages davranışı; yönlendirme ayrıca test edilmedi).
 - Kullanıcının onayladığı iletişim adresi: destek@arthyrastudio.info.
 
+## Güne Bir Söz editoryal katalog hazırlığı — 11 Aralık 2026
+
+- `docs/gunebirsoz/sozler-v2.json` içinde 1.000 editoryal alıntı ve 73 eser kaydı üretildi. `generate.py/editorial_sources` eserlerin baskı bilgilerini, kaynak ve kanıt bağlantılarını, lisans/kullanım dayanağını kaynaklar sayfasında gösteriyor. Yerel üretim ve statik kayıt kontrolleri geçti. Yayın commit/push ve canlı HTTPS doğrulaması aşağıdaki en güncel kayıtta izlenir. Uyumlu uygulama sürümü Play'e ayrıca gönderilmedi; eski uygulamalar v1 kataloğunu kullanmayı sürdürür.
+
 ## Alan adı bağlantısı (4 Kasım 2026)
 
 - Squarespace DNS (kayıtlar Squarespace panelinde okunarak doğrulandı):
@@ -89,6 +93,18 @@ Yayın kapsamı bu site dosyaları ve kamuya açık logolardır. Mobil uygulaman
 - Kullanıcının yayın talebiyle `35e719b` main'e gönderildi. `generate.py --publish`, dört XML adresi ve canonical eşleşmesi, WebSite JSON-LD ayrıştırması ve diff kontrolü geçti. Ana sayfa ile sitemap HTTP 200; canlı ana sayfada Arthyra Studio WebSite verisi, canlı haritada dört URL ve eski ortak lastmod'un kaldırılması doğrulandı.
 - Search Console “Site haritası başarıyla gönderildi” onayı verdi, gönderim tarihi 5 Aralık oldu. Hemen sonraki tabloda “Getirilemedi / Bilinmiyor / 0” devam ediyor; Google'ın haritayı başarılı işlediği henüz doğrulanmadı. Tekrarlı gönderim yerine sonraki okuma tarihi ve durum değişimi izlenmeli.
 - Ana sayfa ve Türkçe gizlilik sayfası için ayrı ayrı “Dizine eklenmesi istendi” onayı alındı. Site adı seçimi, Türkçe sayfanın dizine alınması ve harita işlenme hatasının giderilmesi henüz Google sonucunda doğrulanmış değildir.
+
+## 10 Aralık 2026 — Arama görünürlüğü kontrolü
+
+- Chrome'da canlı ana sayfa, `robots.txt` ve `sitemap.xml` açıldı. Harita 5 HTTPS URL içeriyor. Yerel `docs/` ayrıştırmasında beş URL'nin canonical adresi, tek H1, taranabilirlik etiketleri, ana sayfadan bağlantıları ve CSS sürüm özeti doğrulandı. İki uygulama için ayrı tanıtım sayfası henüz yok.
+- Search Console alan adı mülkü: 5 Aralık gönderimi hâlâ “Getirilemedi / Bilinmiyor”, son okuma alanı boş ve 0 keşfedilen sayfa. Haritanın URL Denetimi canlı testi başarılı. Robots raporunda kök HTTPS `robots.txt` “Getirildi”, tarama istatistiklerinde kök ve www için sorun gösterilmiyor. Harita raporundaki durumun nedeni doğrulanmadı.
+- 7 Aralık veri tarihli dizin özeti 4 dahil, 4 hariç. Ana sayfa dizinde ve “Arthyra Studio” aramasında görüldü. Güne Bir Söz TR gizlilik “Tarandı - şu anda dizine eklenmiş değil”. Kuruşhane gizlilik URL'si dizinde bilinmiyor, canlı Google testi “Sayfa dizine eklenebilir”. Performans raporu 9 Kasım–8 Aralık'ta 0 gösterim ve 0 tıklama gösterdi. Bu kontrolde yeni harita veya dizin isteği gönderilmedi.
+- Test sürümleri Play'de doğrulandı: Güne Bir Söz 1.1.5 (12), Kuruşhane 1.0.3 (8). Ürün sayfalarının yayını ve dizin istekleri aşağıda.
+
+## 10 Aralık 2026 — Tanıtım sayfaları yayında
+
+- `generate.py` içindeki `write_product`, `/gunebirsoz/` ve `/kurushane/` HTML'lerini üretir. Ana sayfadan iki bağlantı, dört WebP mağaza ekranı ve yedi canonical URL'lik `sitemap.xml` yayımlandı (`97ff5e6`, `main`). Yerelde HTML ve XML ayrıştırıldı; bağlantılar, canonical adresler, tek H1, görsel boyutları ve CSS sürümü doğrulandı. İki sayfa Chrome'da masaüstü ve 375 px'te incelendi. Canlıda iki ürün sayfası, ana sayfa bağlantıları ve yedi URL'lik XML açıldı.
+- Search Console alan adı mülkü güncellenen `sitemap.xml` gönderimini kabul etti (gönderim 10 Aralık). Son kontrolde Site Haritaları raporu hâlâ “Getirilemedi” gösterdi. Her iki yeni ürün URL'si için ayrı “Dizine eklenmesi istendi” onayı alındı. Haritanın işlenmesi ve yeni sayfaların Google dizinine girmesi bekleniyor.
 
 ## 10 Aralık 2026 — Ana sayfada Kuruşhane (yayında)
 
