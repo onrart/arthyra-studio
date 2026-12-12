@@ -1,3 +1,8 @@
+## Güne Bir Söz birleşik kataloğu — 12 Aralık 2026 (yerel üretim doğrulandı)
+
+- Kanonik `docs/gunebirsoz/sozler-v3.json`: 2.340 kayıt (1.340 korunmuş Vikisöz + 1.000 kaynaklı eser alıntısı), 73 eser. `sozler-v1.json` 1.340 eski kayıtla, `sozler-v2.json` 1.000 eser alıntısıyla önceki uygulama sürümleri için tutulur. Kalite incelemesinde çıkarılan 1.348 Vikisöz kimliği v1/v3'e alınmadı; 91 bekleyen aday da dışarıda.
+- `python generate.py --publish` yerel kaynak/lisans sayfasını v3'ten üretti. Henüz commit/push ve canlı HTTPS doğrulaması yapılmadı. Play uygulaması v3'ü destekleyen güncel sürüm gerektiriyor; Play'e derleme/yükleme yapılmadı.
+
 # Güncel durum
 
 4 Kasım 2026 — Yayında. Public depo: https://github.com/onrart/arthyra-studio ; GitHub Pages main:/docs, özel alan adı `arthyrastudio.info` (`docs/CNAME`).

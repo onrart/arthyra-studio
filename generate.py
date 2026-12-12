@@ -230,15 +230,24 @@ def catalog_link(url, label):
     return f'<a href="{escape(url)}">{escape(label)}</a>'
 
 def editorial_sources():
-    path=ROOT/'docs/gunebirsoz/sozler-v2.json'
+    path=ROOT/'docs/gunebirsoz/sozler-v3.json'
+    version=3
     if not path.is_file():
-        return ''
+        path=ROOT/'docs/gunebirsoz/sozler-v2.json'
+        version=2
+        if not path.is_file(): return ''
     data=json.loads(path.read_text(encoding='utf-8'))
     items=data['quotes']
     works={work['id']: work for work in data['works']}
-    if (data.get('format')!=2 or data.get('count')!=len(items) or len(items)<1000
+    work_items=[item for item in items if item.get('sourceType')=='work'] if version==3 else items
+    wiki_items=[item for item in items if item.get('sourceType') is None] if version==3 else []
+    expected_work_ids={item.get('workId') for item in work_items}
+    if (data.get('format')!=version or data.get('count')!=len(items) or len(items)<1000
             or len({item['id'] for item in items})!=len(items)
-            or len(works)!=len(data['works']) or set(works)!={item['workId'] for item in items}):
+            or len(works)!=len(data['works']) or set(works)!=expected_work_ids
+            or (version==3 and (len(wiki_items)!=data.get('wikiquoteCount')
+                                or len(work_items)!=data.get('workQuoteCount')
+                                or any(not item.get('sourceUrl','').startswith('https://tr.wikiquote.org/') for item in wiki_items)))):
         raise SystemExit('Unexpected editorial quote catalog format')
     credits=[]
     for work in sorted(works.values(), key=lambda work: (work['author'].casefold(), work['title'].casefold())):
@@ -248,16 +257,22 @@ def editorial_sources():
                        f'{escape(work["edition"])} · {evidence}<br>'
                        f'{escape(work["license"])}. {escape(work["rightsBasis"])}</li>')
     count=f'{len(items):,}'.replace(',', '.')
-    return (f'<section aria-labelledby="eserler"><h2 id="eserler">Editoryal seçki</h2>'
-            f'<p><a href="../sozler-v2.json">{count} söz</a> · {len(works)} eser. '
+    if version==3:
+        detail=f'{data["wikiquoteCount"]:,}'.replace(',', '.')+' Vikisöz sözü · '+f'{data["workQuoteCount"]:,}'.replace(',', '.')+' eser alıntısı'
+        catalog_name='sozler-v3.json'
+    else:
+        detail=f'{len(items):,}'.replace(',', '.')+' kaynaklı eser alıntısı'
+        catalog_name='sozler-v2.json'
+    return (f'<section aria-labelledby="eserler"><h2 id="eserler">Birleşik söz havuzu</h2>'
+            f'<p><a href="../{catalog_name}">{count} söz</a> · {detail} · {len(works)} eser. '
             'Her sözün kaydı, metnin alındığı bölümü ve çeviri bilgisini gösterir.</p>'
             f'<ul>{"".join(credits)}</ul></section>')
 
 editorial=editorial_sources()
 legacy_heading='<section aria-labelledby="vikisoz"><h2 id="vikisoz">Vikisöz kataloğu</h2></section>' if editorial else ''
 sources=head(src_title,src_intro,'../../','tr',seo(src_title,src_intro,'tr','/gunebirsoz/kaynaklar/'))+f"""<header class="wrap header">{brand('../../')}</header><main class="wrap policy" id="main"><article class="sources"><p class="eyebrow">Arthyra Studio / Güne Bir Söz</p><h1>Kaynaklar ve lisans</h1><p class="lead">{src_intro}</p>{editorial}{legacy_heading}<div class="meta"><span>Derleme: {generated.day} {months_tr[generated.month-1]} {generated.year}</span><span>{catalog['count']} söz · {len(by_author)} yazar</span></div>
-<div class="summary"><p><strong>Kısaca:</strong> Sözler ve kaynak bilgileri <a href="https://tr.wikiquote.org/">Türkçe Vikisöz</a> katkıda bulunanlarının çalışmasıdır ve <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr">CC BY-SA 4.0</a> lisansıyla kullanılır. Uygulamada her sözün yazarı ve eseri gösterilir.</p></div>
-<section aria-labelledby="nasil"><h2 id="nasil">Koleksiyon nasıl hazırlanır?</h2><p>Arthyra Studio, Vikisöz’deki yazar sayfalarından yalnız bir eser başlığı veya kaynak notu bulunan sözleri seçer. Kaynaksız, tartışmalı veya yanlış atfedilmiş bölümler alınmaz. Seçim sırasında viki biçimlendirmesi temizlenir ve uzun kaynak notları kısaltılabilir; sözlerin metni değiştirilmez. Yaşayan kişilerin sözleri koleksiyona alınmaz.</p><p>Bu derleme de CC BY-SA 4.0 lisanslıdır. Uygulamanın indirdiği dosyanın tamamı, her sözün alındığı sayfa sürümüyle birlikte <a href="../sozler-v1.json">sozler-v1.json</a> adresindedir.</p></section>
+<div class="summary"><p><strong>Kısaca:</strong> Birleşik havuzda kalite incelemesinden geçen Vikisöz kayıtları ve kaynak, çeviri, kullanım bilgisi bulunan eser alıntıları yer alır. Vikisöz katkılarının lisansı <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr">CC BY-SA 4.0</a>'tür; eser kayıtlarının dayanakları yukarıda listelenmiştir.</p></div>
+<section aria-labelledby="nasil"><h2 id="nasil">Koleksiyon nasıl hazırlanır?</h2><p>Vikisöz bölümü, daha önce kalite incelemesinden geçirilip korunan sözlerden oluşur; seçki dışına çıkarılan kayıtlar bu havuza alınmaz. Kaynaklı eser alıntıları ayrı kaynak, çeviri ve kullanım incelemesinden geçer. Yaşayan kişilerin sözleri eklenmez.</p><p>Vikisöz katkılarının CC BY-SA 4.0 atfı <a href="../sozler-v1.json">sozler-v1.json</a> içinde; birleşik havuzun tamamı <a href="../sozler-v3.json">sozler-v3.json</a> adresindedir.</p></section>
 <section aria-labelledby="yazarlar"><h2 id="yazarlar">Yazarlar ve Vikisöz sayfaları</h2><p>“Sayfa” bağlantısı sözlerin alındığı sürümü, “Katkıda bulunanlar” bağlantısı o sayfanın yazar geçmişini açar.</p><table><thead><tr><th scope="col">Yazar</th><th scope="col">Söz</th><th scope="col">Vikisöz</th></tr></thead><tbody>{rows}</tbody></table></section>
 <section aria-labelledby="iletisim"><h2 id="iletisim">Düzeltme ve iletişim</h2><p>Bir sözün kaynağında veya atfında hata görürseniz bize yazın: {contact}</p></section></article></main>"""+footer('../../')
 (ROOT/'docs/gunebirsoz/kaynaklar').mkdir(parents=True,exist_ok=True)
