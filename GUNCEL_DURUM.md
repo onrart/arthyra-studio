@@ -2,6 +2,12 @@
 
 4 Kasım 2026 — Yayında. Public depo: https://github.com/onrart/arthyra-studio ; GitHub Pages main:/docs, özel alan adı `arthyrastudio.info` (`docs/CNAME`).
 
+## Güne Bir Söz v2 kataloğu yayında — 12 Aralık 2026
+
+- `docs/gunebirsoz/sozler-v2.json`: 1.000 alıntı, 73 eser. Kullanım incelemesi bekleyen 91 kayıt kataloğa eklenmedi. Kaynak/lisans sayfasında eser baskıları, kaynak ve kanıt bağlantıları ile kullanım dayanakları listelenir; Vikisöz v1 kataloğu ve atfı korunmuştur.
+- Commit `a3e836b247a69836145061bcd7923978df6bc1c7` main'e gönderildi. HTTPS kontrolü: v2 JSON `200 application/json` ve 1.000 kayıt; kaynak sayfası 200 ve 73 eser atfı; Güne Bir Söz gizlilik sayfası 200.
+- Sınır: Bu katalog web sitesinde yayımdadır. v2 desteği içeren uygulama sürümü Play'e gönderilmedi; eski sürümler v1'i kullanır. 1.000 kayıt için yapılan kaynak/çeviri/kullanım taraması hukuki görüş ya da tüm ülkelerde dağıtım garantisi değildir.
+
 - Ana sayfa: https://arthyrastudio.info/
 - Türkçe gizlilik: https://arthyrastudio.info/gunebirsoz/gizlilik/
 - English privacy: https://arthyrastudio.info/gunebirsoz/privacy/

@@ -3,7 +3,7 @@
 ## 12 Aralık 2026 — Güne Bir Söz editoryal kataloğu
 
 - Kaynak/çeviri/kullanım incelemesi üretici koşullarını geçen 1.000 alıntı `docs/gunebirsoz/sozler-v2.json` dosyasına eklendi. Dört eserdeki 91 kayıt ek ülke/kullanım incelemesi beklediği için katalog dışında tutuldu.
-- `generate.py --publish` ile Güne Bir Söz kaynaklar sayfası, v2 kataloğunun 73 eser kaydını, tarihî baskıları ve kullanım dayanaklarını gösteriyor. v1 kataloğu ve atıf bölümü korundu. Yerel dosya doğrulaması tamamlandı; canlı HTTPS kontrolü yayın sonrası yapılacak.
+- `generate.py --publish` ile Güne Bir Söz kaynaklar sayfası, v2 kataloğunun 73 eser kaydını, tarihî baskıları ve kullanım dayanaklarını gösteriyor. v1 kataloğu ve atıf bölümü korundu. Commit `a3e836b` main'e gönderildi; v2 JSON ve kaynak sayfası canlı HTTPS üzerinden sırasıyla `200 application/json` ve 200 döndü. Eski uygulama sürümleri v1 kullanmayı sürdürür; uygulama güncellemesi yapılmadı.
 
 ## 11 Aralık 2026
 
