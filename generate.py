@@ -215,7 +215,7 @@ kurushane_policy=head(kurushane_title,kurushane_intro,'../../','tr',seo(kurushan
 <main class="wrap policy" id="main"><article class="sources">
 <p class="eyebrow">Arthyra Studio / Kuruşhane</p><h1>Gizlilik Politikası</h1>
 <p class="lead">{kurushane_intro}</p>
-<div class="meta"><span>Son güncelleme 9 Aralık 2026</span><span>Android · com.arthyrastudio.kurushane</span></div>
+<div class="meta"><span>Son güncelleme 21 Aralık 2026</span><span>Android · com.arthyrastudio.kurushane</span></div>
 <section aria-labelledby="kayitlar"><h2 id="kayitlar">Cihazda tutulan kayıtlar</h2>
 <p>Girdiğiniz kişi adları, hareketler, ödeme planları, kategori bütçeleri, varlık kayıtları ve uygulama tercihleri cihazınızdaki uygulama depolamasında saklanır. Uygulama hesabı, bulut eşitlemesi ve bu kayıtları alan bir Arthyra Studio sunucusu bulunmaz. Kuruşhane reklam veya uygulama içi analiz hizmeti kullanmaz.</p></section>
 <section aria-labelledby="fiyatlar"><h2 id="fiyatlar">Piyasa verileri için internet bağlantısı</h2>
@@ -224,7 +224,7 @@ kurushane_policy=head(kurushane_title,kurushane_intro,'../../','tr',seo(kurushan
 <section aria-labelledby="cihaz"><h2 id="cihaz">Hatırlatmalar ve uygulama kilidi</h2>
 <p>Ödeme hatırlatmaları Android tarafından cihazda zamanlanır ve gösterilir. İsteğe bağlı uygulama kilidinde kimliği Android doğrular. Kuruşhane yalnız doğrulamanın sonucunu alır. Parmak izi, yüz verisi veya cihaz şifresi uygulamaya aktarılmaz.</p></section>
 <section aria-labelledby="yedek"><h2 id="yedek">Dışa aktarma ve kayıtları silme</h2>
-<p>Android’in otomatik uygulama yedeklemesi kapalıdır. Kayıtlarınızı cihazda oluşturulan parolalı bir yedek dosyasına veya hareketleri korumasız bir CSV dosyasına aktarabilirsiniz. Paylaşımı siz başlatırsınız ve dosyanın gideceği yeri Android’in paylaşım menüsünden siz seçersiniz. Seçtiğiniz hizmet dosyayı kendi koşullarına göre işleyebilir.</p>
+<p>Android’in otomatik uygulama yedeklemesi kapalıdır. Kayıtlarınızı cihazda oluşturulan bir yedek dosyasına veya hareketleri bir CSV dosyasına aktarabilirsiniz. Parolalı yedek şifrelenir. Parolasız yedek ve CSV şifrelenmez; dosyaya erişen herkes içindeki kayıtları okuyabilir. Uygulama parolasız yedekten önce sizi uyarır. Paylaşımı siz başlatırsınız ve dosyanın gideceği yeri Android’in paylaşım menüsünden siz seçersiniz. Seçtiğiniz hizmet dosyayı kendi koşullarına göre işleyebilir.</p>
 <p>Kayıtları uygulama içinden silebilirsiniz. Android ayarlarından uygulama verilerini temizlediğinizde veya uygulamayı kaldırdığınızda cihazdaki uygulama kayıtları silinir. Dışa aktardığınız dosyaları, sakladığınız konumlardan ayrıca silebilirsiniz.</p></section>
 <section aria-labelledby="iletisim"><h2 id="iletisim">Yayıncı ve iletişim</h2>
 <p>Yayıncı Arthyra Studio’dur. Gizlilik soruları için {contact} adresine yazabilirsiniz. Yazmayı seçerseniz e-posta adresiniz ve mesajınız talebinizi yanıtlamak için işlenir ve talebin takibi için gereken süre boyunca saklanabilir.</p>
