@@ -5,6 +5,12 @@
 
 # Değişiklik günlüğü
 
+## 21 Aralık 2026 — 3D arayüz
+
+- Ana sayfa yeniden tasarlandı: marka logosu sürüklenip döndürülebilen gerçek 3D bakır heykel (three.js 0.180.0, siteden sunulur); uygulamalar kendi renklerinde tam genişlik bölümlerde, ekran parçaları öne çıkan CSS 3D telefonlarla. Tanıtım sayfaları aynı telefonları kullanır.
+- Ortak görünüm yenilendi: Figtree fontu (siteden), açık zemin, bakır kapanış bandı. Politika, kaynaklar ve 404 sayfaları yalnız görünüm değiştirdi, metinleri aynı.
+- Ana sayfadaki Yunus Emre örnek alıntısı ve örnek harcama listesi yerini gerçek uygulama ekranlarına bıraktı.
+
 ## 12 Aralık 2026 — Güne Bir Söz editoryal kataloğu
 
 - Kaynak/çeviri/kullanım incelemesi üretici koşullarını geçen 1.000 alıntı `docs/gunebirsoz/sozler-v2.json` dosyasına eklendi. Dört eserdeki 91 kayıt ek ülke/kullanım incelemesi beklediği için katalog dışında tutuldu.

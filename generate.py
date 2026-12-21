@@ -6,7 +6,9 @@ from urllib.parse import quote as urlquote
 
 ROOT=Path(__file__).resolve().parent
 # CSS adresi içerik özetini taşır: GitHub Pages 10 dk önbellekler, değişen stil eski sürümle görünmesin.
-CSS_VERSION=hashlib.sha256((ROOT/'docs/assets/site.css').read_bytes()).hexdigest()[:10]
+def version(name):
+    return hashlib.sha256((ROOT/'docs/assets'/name).read_bytes()).hexdigest()[:10]
+CSS_VERSION=version('site.css')
 parser=argparse.ArgumentParser(description='Build Arthyra Studio static pages.')
 parser.add_argument('--publish',action='store_true',help='Reject an unfinished contact address before publication.')
 args=parser.parse_args()
@@ -39,8 +41,8 @@ def seo(title,description,lang,path,alternates=()):
             f'<meta property="og:image" content="{base}/assets/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             f'<meta property="og:image:alt" content="Arthyra Studio"><meta property="og:locale" content="{"en_US" if lang=="en" else "tr_TR"}"><meta name="twitter:card" content="summary_large_image">')
 
-def head(title,description,prefix='',lang='tr',extra=''):
-    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description)}"><meta name="theme-color" content="#222724"><link rel="icon" type="image/png" href="{prefix}assets/arthyra-icon.png"><link rel="stylesheet" href="{prefix}assets/site.css?v={CSS_VERSION}">{extra}</head><body>{draft}<a class="skip" href="#main">{'Skip to content' if lang=='en' else 'İçeriğe geç'}</a>"""
+def head(title,description,prefix='',lang='tr',extra='',theme='#f1f0ee'):
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description)}"><meta name="theme-color" content="{theme}"><link rel="icon" type="image/png" href="{prefix}assets/arthyra-icon.png"><link rel="preload" href="{prefix}assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{prefix}assets/site.css?v={CSS_VERSION}">{extra}</head><body>{draft}<a class="skip" href="#main">{'Skip to content' if lang=='en' else 'İçeriğe geç'}</a>"""
 
 def brand(prefix=''):
     return f'<a class="brand" href="{prefix or "./"}" aria-label="Arthyra Studio"><img src="{prefix}assets/arthyra-icon.png" width="43" height="43" alt="">Arthyra <span>Studio</span></a>'
@@ -50,30 +52,54 @@ def footer(prefix='',lang='tr'):
     path='privacy' if lang=='en' else 'gizlilik'
     return f'<div class="dark"><footer class="wrap footer"><span>© 2026 Arthyra Studio</span><span class="footer-links"><a href="{prefix}gunebirsoz/{path}/">Güne Bir Söz · {label}</a><a href="{prefix}kurushane/gizlilik/">Kuruşhane · {label}</a></span></footer></div></body></html>'
 
+def script(prefix=''):
+    return f'<script type="module" src="{prefix}assets/site.js?v={version("site.js")}"></script>'
+
+# Ekran görüntülerinden öne çıkan parçalar: (sol, üst, sağ, alt, köşe yarıçapı, yükseklik); 576x1024 piksel üzerinde.
+LIFTS={
+    'gunebirsoz-gunun-sozu':[(19,258,557,554,22,.34)],
+    'kurushane-genel-bakis':[(65,295,517,477,18,.34),(388,26,517,74,12,.1),(63,728,519,880,20,.2)],
+}
+
+def device(name,alt,prefix='',lifts=True):
+    """CSS 3D telefon. Öne çıkan parçalar aynı ekran görüntüsünün kırpılmış arka planıdır."""
+    slabs=''.join(f'<i class="slab" style="--i:{n}"></i>' for n in range(8,0,-1))
+    image=f'{prefix}assets/{name}.webp'
+    layers=''
+    for x0,y0,x1,y1,radius,z in LIFTS.get(name,[]) if lifts else []:
+        w,h=x1-x0,y1-y0
+        # Ekran, 600x1048 gövdenin içinde 12 px çerçeveyle durur.
+        box=f'left:{(x0+12)/6:.3f}%;top:{(y0+12)/10.48:.3f}%;width:{w/6:.3f}%;height:{h/10.48:.3f}%;--r:{radius/600:.4f}'
+        layers+=(f'<i class="hole" style="{box}"></i><i class="lift" style="{box};--z:{z};background-image:url({image});'
+                 f'background-size:{57600/w:.3f}% {102400/h:.3f}%;background-position:{100*x0/(576-w):.3f}% {100*y0/(1024-h):.3f}%"></i>')
+    return f'<div class="device">{slabs}<div class="screen"><img src="{image}" width="576" height="1024" alt="{escape(alt)}"></div>{layers}</div>'
+
 home_title,home_desc='Arthyra Studio — Uygulamalar ve oyunlar','Arthyra Studio’nun projeleri: günlük alıntı uygulaması Güne Bir Söz ve harcama takibi uygulaması Kuruşhane.'
 site_name=json.dumps({'@context':'https://schema.org','@type':'WebSite','name':'Arthyra Studio','url':base+'/'})
-home=head(home_title,home_desc,extra=seo(home_title,home_desc,'tr','/')+f'<script type="application/ld+json">{site_name}</script>')+f"""
-<div class="dark"><header class="wrap header">{brand()}<nav class="nav" aria-label="Ana menü"><a href="#uygulamalar">Projeler</a><a href="gunebirsoz/gizlilik/">Gizlilik</a><a href="#iletisim">İletişim</a></nav></header></div>
-<main id="main"><div class="dark"><section class="wrap hero"><div><p class="eyebrow">Bağımsız uygulama stüdyosu</p><h1>İyi fikirler,<br><em>gündelik hayatın</em><br>içinde.</h1><p class="intro">Ücretsiz uygulamalar ve oyunlar geliştiriyoruz. Sade, özenli ve kullanması keyifli deneyimler için.</p><a class="arrowlink" href="#uygulamalar">Projelerimizi keşfedin <span aria-hidden="true">↘</span></a></div><div class="hero-mark" aria-hidden="true"><img src="assets/arthyra-icon.png" width="512" height="512" alt=""></div></section></div>
-<section class="wrap section" id="uygulamalar"><div class="section-head"><div><p class="eyebrow">Projelerimiz</p><h2>Uygulamalarımız</h2></div><p>Günlük alıntılar için Güne Bir Söz, harcama ve bütçe takibi için Kuruşhane.</p></div>
-<article class="app"><div><div class="app-header"><img src="assets/gunebirsoz-icon.png" width="72" height="72" alt="Güne Bir Söz simgesi"><div><h3>Güne Bir Söz</h3><p>Ücretsiz · Android · Google Play’de kapalı testte</p></div></div><p>Günün alıntısını oku, sevdiklerini sakla ve hatırlatma saatini kendin seç. Cihazındaki koleksiyon internetsiz de yanında; bağlantı olduğunda Türkçe Vikisöz’den derlediğimiz kataloğu yenileyebilirsin.</p><ul class="features"><li>Günlük alıntılar</li><li>Favori koleksiyonu</li><li>Yerel hatırlatmalar</li><li>Ana ekran widget’ı</li></ul><div class="actions"><a class="button" href="gunebirsoz/">Uygulamayı incele</a><a href="gunebirsoz/gizlilik/">Gizlilik politikası</a><a href="gunebirsoz/privacy/" lang="en">Privacy policy</a><a href="gunebirsoz/kaynaklar/">Kaynaklar ve lisans</a></div></div><div class="quote-sample"><p class="small">Bir alıntı, kısa bir mola</p><blockquote>“Sevelim sevilelim<br>Dünya kimseye kalmaz.”</blockquote><cite>Yunus Emre</cite><p class="quote-caption">Uygulamadaki başlangıç koleksiyonundan bir örnek.</p></div></article>
-<article class="app kurushane" id="kurushane" aria-labelledby="kurushane-baslik"><div><div class="app-header"><img src="assets/kurushane-icon.png" width="72" height="72" alt="Kuruşhane simgesi"><div><h3 id="kurushane-baslik">Kuruşhane</h3><p>Ücretsiz · Android · Google Play’de kapalı testte</p></div></div><p>Harcamalarını kaydet, aylık bütçeni planla ve yaklaşan ödemelerini gör. Hesap açman gerekmez; kayıtların telefonunda kalır. Her kuruş yerli yerinde.</p><ul class="features"><li>Harcama ve bütçe takibi</li><li>Ödeme hatırlatmaları</li><li>Ortak harcama paylaşımı</li><li>Ana ekran widget’ı</li></ul><div class="actions"><a class="button" href="kurushane/">Uygulamayı incele</a><a href="kurushane/gizlilik/">Gizlilik politikası</a></div></div><div class="ledger-sample" aria-hidden="true"><p class="small">Aralık · Net harcama</p><p class="ledger-total">₺8.420,50</p><div class="ledger-bar"><span style="width:68%"></span></div><p class="ledger-note">Bütçenin %68’i kullanıldı</p><ul class="ledger-list"><li><span>15 Ara</span><span>Müzik aboneliği</span><span>₺59,99</span></li><li><span>20 Ara</span><span>İnternet faturası</span><span>₺450,00</span></li><li><span>25 Ara</span><span>Kira payı</span><span>₺6.000,00</span></li></ul><p class="quote-caption">Örnek verilerle hazırlanmış bir görünüm.</p></div></article></section>
-<section class="wrap section" id="yaklasim"><p class="eyebrow">Yaklaşımımız</p><div class="principles"><div><span class="number">01 / ERİŞİLEBİLİR</span><h3>Herkes için ücretsiz.</h3><p>Uygulamalarımızı ücretsiz sunuyoruz. İyi bir deneyime ulaşmak kolay olsun istiyoruz.</p></div><div><span class="number">02 / SADE</span><h3>İşe yarayan ayrıntılar.</h3><p>Güne Bir Söz’de favorilerini saklayabilir, bildirim saatini seçebilir ve alıntıları paylaşabilirsin.</p></div><div><span class="number">03 / ŞEFFAF</span><h3>Ne yaptığımız açık.</h3><p>Her uygulamanın veri kullanımını kendi gizlilik sayfasında anlatıyoruz. Bilgiler doğrudan okunabilir, giriş gerekmez.</p></div></div></section>
-<section class="wrap contact" id="iletisim"><div><p class="eyebrow">İletişim</p><h2>Bir fikrin veya sorun mu var?</h2><p>Uygulamalar ve gizlilik konuları için bize ulaşabilirsin.</p></div><div class="contact-address">{contact}</div></section></main>
+home=head(home_title,home_desc,extra=seo(home_title,home_desc,'tr','/')+f'<script type="application/ld+json">{site_name}</script>{script()}')+f"""
+<div class="over"><header class="wrap header">{brand()}<nav class="nav" aria-label="Ana menü"><a href="#uygulamalar">Projeler</a><a href="gunebirsoz/gizlilik/">Gizlilik</a><a href="#iletisim">İletişim</a></nav></header></div>
+<main id="main"><div class="opening"><section class="wrap hero"><div class="hero-copy"><h1>İyi fikirler, gündelik hayatın içinde.</h1><p class="intro">Ücretsiz uygulamalar ve oyunlar geliştiriyoruz. Sade, özenli ve kullanması keyifli deneyimler için.</p><a class="button" href="#uygulamalar">Projelerimizi keşfedin</a></div></section>
+<div class="stage" id="sahne" data-scene="assets/3d/scene.js?v={version('3d/scene.js')}" aria-hidden="true"><img src="assets/3d/logo-poster.webp?v={version('3d/logo-poster.webp')}" width="1000" height="1000" alt=""></div></div>
+<div id="uygulamalar">
+<section class="app app--gunebirsoz" aria-labelledby="gunebirsoz-baslik"><div class="wrap"><div><div class="app-header"><img src="assets/gunebirsoz-icon.png" width="76" height="76" alt=""><h2 id="gunebirsoz-baslik">Güne Bir Söz</h2></div><p class="app-lead">Günün alıntısını oku, sevdiklerini sakla ve hatırlatma saatini kendin seç. Cihazındaki koleksiyon internetsiz de yanında; bağlantı olduğunda Türkçe Vikisöz’den derlediğimiz kataloğu yenileyebilirsin.</p><ul class="features"><li>Günlük alıntılar</li><li>Favori koleksiyonu</li><li>Yerel hatırlatmalar</li><li>Ana ekran widget’ı</li></ul><p class="app-status">Ücretsiz · Android · Google Play’de kapalı testte</p><a class="button" href="gunebirsoz/">Uygulamayı incele</a><p class="app-links"><a href="gunebirsoz/gizlilik/">Gizlilik politikası</a><a href="gunebirsoz/privacy/" lang="en">Privacy policy</a><a href="gunebirsoz/kaynaklar/">Kaynaklar ve lisans</a></p></div>
+<div class="scene3d" data-turn="-24"><div class="turn">{device('gunebirsoz-gunun-sozu','Güne Bir Söz uygulamasında Bugün ekranı ve günün alıntısı')}</div></div></div></section>
+<section class="app app--kurushane" id="kurushane" aria-labelledby="kurushane-baslik"><div class="wrap"><div><div class="app-header"><img src="assets/kurushane-icon.png" width="76" height="76" alt=""><h2 id="kurushane-baslik">Kuruşhane</h2></div><p class="app-lead">Harcamalarını kaydet, aylık bütçeni planla ve yaklaşan ödemelerini gör. Hesap açman gerekmez; kayıtların telefonunda kalır. Her kuruş yerli yerinde.</p><ul class="features"><li>Harcama ve bütçe takibi</li><li>Ödeme hatırlatmaları</li><li>Ortak harcama paylaşımı</li><li>Ana ekran widget’ı</li></ul><p class="app-status">Ücretsiz · Android · Google Play’de kapalı testte. Ekrandaki veriler örnektir.</p><a class="button" href="kurushane/">Uygulamayı incele</a><p class="app-links"><a href="kurushane/gizlilik/">Gizlilik politikası</a></p></div>
+<div class="scene3d" data-turn="24"><div class="turn">{device('kurushane-genel-bakis','Kuruşhane genel bakış ekranında örnek harcamalar ve aylık bütçe')}</div></div></div></section>
+</div>
+<section class="wrap principles" id="yaklasim"><h2>Yaklaşımımız</h2><ul><li><h3>Herkes için ücretsiz</h3><p>Uygulamalarımızı ücretsiz sunuyoruz. İyi bir deneyime ulaşmak kolay olsun istiyoruz.</p></li><li><h3>İşe yarayan ayrıntılar</h3><p>Güne Bir Söz’de favorilerini saklayabilir, bildirim saatini seçebilir ve alıntıları paylaşabilirsin.</p></li><li><h3>Ne yaptığımız açık</h3><p>Her uygulamanın veri kullanımını kendi gizlilik sayfasında anlatıyoruz. Bilgiler doğrudan okunabilir, giriş gerekmez.</p></li></ul></section>
+<div class="closing"><section class="wrap contact" id="iletisim"><div><h2>Bir fikrin veya sorun mu var?</h2><p>Uygulamalar ve gizlilik konuları için bize ulaşabilirsin.</p></div><div class="contact-address">{contact}</div></section></div></main>
 """+footer()
 (ROOT/'docs/index.html').write_text(home,encoding='utf-8')
 
-product_css = ROOT / 'docs/assets/product.css'
-product_css_version = hashlib.sha256(product_css.read_bytes()).hexdigest()[:10]
+product_css_version = version('product.css')
 
 
 def write_product(slug, name, category, description, features, screenshots, resource_links=()):
     title = f'{name} — {category} | Arthyra Studio'
     path = f'/{slug}/'
     stylesheet = f'<link rel="stylesheet" href="../assets/product.css?v={product_css_version}">'
-    shots = '\n'.join(
-        f'<img src="../assets/{slug}-{filename}.webp" width="576" height="1024" alt="{escape(alt)}">'
-        for filename, alt in screenshots
+    shots = ''.join(
+        device(f'{slug}-{filename}', alt, '../', lifts=n == 0) for n, (filename, alt) in enumerate(screenshots)
     )
     feature_cards = '\n'.join(
         f'<li><h3>{escape(heading)}</h3><p>{escape(detail)}</p></li>' for heading, detail in features
@@ -82,34 +108,35 @@ def write_product(slug, name, category, description, features, screenshots, reso
         f'<a href="{escape(url)}">{escape(label)}</a>'
         for url, label in (('gizlilik/', 'Gizlilik politikası'), *resource_links)
     )
-    html = head(title, description, '../', extra=seo(title, description, 'tr', path) + stylesheet)
+    html = head(title, description, '../', extra=seo(title, description, 'tr', path) + stylesheet + script('../'),
+                theme='#b5552e' if slug == 'gunebirsoz' else '#3a2210')
     html += f"""
-<div class="dark"><header class="wrap header">{brand('../')}<nav class="nav" aria-label="Ana menü"><a href="../#uygulamalar">Uygulamalar</a><a href="#destek">Destek</a></nav></header></div>
-<main id="main" class="product product--{slug}">
-  <div class="dark">
+<div class="over over--light"><header class="wrap header">{brand('../')}<nav class="nav" aria-label="Ana menü"><a href="../#uygulamalar">Uygulamalar</a><a href="#destek">Destek</a></nav></header></div>
+<main id="main">
+  <div class="product-top product-top--{slug}">
     <section class="wrap product-hero" aria-labelledby="urun-adi">
-      <div class="product-copy">
-        <img class="product-icon" src="../assets/{slug}-icon.png" width="62" height="62" alt="">
+      <div>
+        <img class="product-icon" src="../assets/{slug}-icon.png" width="76" height="76" alt="">
         <h1 id="urun-adi">{escape(name)}</h1>
         <p class="product-category">{escape(category)}</p>
         <p class="intro">{escape(description)}</p>
         <p class="product-status">Ücretsiz · Android · Google Play’de kapalı testte</p>
-        <a class="button product-button" href="#ozellikler">Özellikleri keşfet <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#ozellikler">Özellikleri keşfet</a>
       </div>
       <figure class="product-preview">
-        <div class="product-screens">{shots}</div>
+        <div class="scene3d" data-turn="-24"><div class="turn">{shots}</div></div>
         <figcaption>Uygulama ekranları{ ' · Örnek veriler' if slug == 'kurushane' else ''}</figcaption>
       </figure>
     </section>
   </div>
-  <section class="wrap section product-details" id="ozellikler" aria-labelledby="ozellik-baslik">
+  <section class="wrap product-details" id="ozellikler" aria-labelledby="ozellik-baslik">
     <h2 id="ozellik-baslik">Uygulamada neler var?</h2>
     <ul class="product-features">{feature_cards}</ul>
   </section>
-  <section class="wrap contact product-help" id="destek" aria-labelledby="destek-baslik">
+  <div class="closing"><section class="wrap contact product-help" id="destek" aria-labelledby="destek-baslik">
     <div><h2 id="destek-baslik">Destek ve gizlilik</h2><p>Soru ve geri bildirimler için {contact}</p></div>
     <nav aria-label="Uygulama kaynakları">{links}</nav>
-  </section>
+  </section></div>
 </main>
 """
     (ROOT / f'docs/{slug}/index.html').write_text(html + footer('../'), encoding='utf-8')

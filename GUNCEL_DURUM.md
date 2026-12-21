@@ -1,3 +1,9 @@
+## 3D arayüz — 21 Aralık 2026 (yerelde, yayınlanmadı)
+
+- Kapsam CHANGELOG'da, dosya haritası AGENTS.md'de. Commit/push yapılmadı; canlı site eski görünümde.
+- Doğrulama (yerel, 127.0.0.1:8787): 8 HTML'de etiket dengesi, tek h1/main, benzersiz kimlik ve yerel bağlantılar betikle; masaüstü 1366 px'te ana sayfa, Kuruşhane ve gizlilik, 375 px'te ana sayfa ve Güne Bir Söz gözle, bu iki sayfada yatay taşma yok, konsol temiz. Headless Edge ile WebGL kapalı ve hareket azaltılmış durum ile 404.
+- Sınır: gerçek telefonda performans ve dokunma, Safari/Firefox denenmedi. `og-image.jpg` eski tasarımda.
+
 ## Güne Bir Söz birleşik kataloğu — 12 Aralık 2026 (siteye gönderildi)
 
 - Kanonik `docs/gunebirsoz/sozler-v3.json`: 2.340 kayıt (1.340 korunmuş Vikisöz + 1.000 kaynaklı eser alıntısı), 73 eser. `sozler-v1.json` 1.340 eski kayıtla, `sozler-v2.json` 1.000 eser alıntısıyla önceki uygulama sürümleri için tutulur. Kalite incelemesinde çıkarılan 1.348 Vikisöz kimliği v1/v3'e alınmadı; 91 bekleyen aday da dışarıda.

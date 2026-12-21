@@ -1,10 +1,15 @@
 # Arthyra Studio — geliştirici ve gizlilik sitesi
 
-GitHub Pages için buildless HTML/CSS sitesi. Yayıncı Arthyra Studio; ana sayfa Güne Bir Söz ve Kuruşhane'yi tanıtır (Osmanlı Seferi kartı 10 Aralık 2026'da kaldırıldı). Kart içerikleri `generate.py` içinde; `docs/index.html`'i elle düzenleme. CSS bağlantısı `?v=` içerik özeti taşır (`CSS_VERSION`); `site.css`'i değiştirince `generate.py`'yi yeniden çalıştır, yoksa sayfalar eski özeti gösterir. Mobil uygulama kaynakları bu depoya kopyalanmaz.
+GitHub Pages için buildless HTML/CSS/JS sitesi. Yayıncı Arthyra Studio; ana sayfa Güne Bir Söz ve Kuruşhane'yi tanıtır (Osmanlı Seferi kartı 10 Aralık 2026'da kaldırıldı). Kart içerikleri `generate.py` içinde; `docs/index.html`'i elle düzenleme. CSS bağlantısı `?v=` içerik özeti taşır (`CSS_VERSION`); `site.css`'i değiştirince `generate.py`'yi yeniden çalıştır, yoksa sayfalar eski özeti gösterir. Mobil uygulama kaynakları bu depoya kopyalanmaz.
 
 - `site.json`: genel site adresi, kullanıcı tarafından seçilecek herkese açık destek e-postası, politika tarihi.
 - `generate.py`: ana sayfa, uygulama tanıtımları, TR/EN gizlilik HTML'leri, `404.html`, `sitemap.xml` ve `robots.txt` üretir. Canonical, hreflang ve Open Graph adresleri `site.json` `base_url`'den gelir; sayfa içi bağlantılar göreli (404 hariç: her yolda sunulduğu için kökten mutlak).
 - `docs/gunebirsoz/` ve `docs/kurushane/`: ana sayfadan bağlı tanıtım sayfaları. `write_product` içerik ve yerleşimi üretir, `docs/assets/product.css` yalnız bu sayfalarda kullanılır. WebP ekran görüntüleri uygulamaların Play mağaza görsellerinden alınır. Kuruşhane ekranlarında örnek veri kullanılır.
+- **3D arayüz (21 Aralık 2026):** dış CDN yok; three.js ve Figtree fontu siteden sunulur (gizlilik metni izleme olmadığını söyler, dışarıya istek ekleme).
+  - `docs/assets/3d/scene.js`: ana sayfadaki bakır logo (WebGL). Şekli `logo-path.js`'ten gelir; onu `tools/trace_logo.py` marka logosundan üretir. `three.*.min.js` three 0.180.0, değiştirilmeden kopyalandı.
+  - `docs/assets/3d/logo-poster.webp`: WebGL kapalıyken, veri tasarrufunda ve yüklenirken görünen sabit görsel. Malzeme/ışık/`REST` açısı değişirse sahneyi `still: true` ile saydam 1000×1000 yeniden yakala.
+  - `docs/assets/site.js`: sahneyi sayfa yüklendikten sonra açar, telefonları kaydırma/fareyle döndürür. `prefers-reduced-motion` durumunda hareket yok.
+  - Telefonlar CSS 3D: `generate.py` `device()`; öne çıkan ekran parçalarının piksel koordinatları `LIFTS` içinde. Ekran görüntüsü değişirse koordinatları da güncelle.
 - `docs/assets/og-image.jpg`: 1200×630 paylaşım önizlemesi; `../marka/arthyra-studio/google-play-ust-bilgi-4096x2304.jpg`'den kırpıldı.
 - `docs/`: GitHub Pages yayın kökü; CSS ve yerel marka görselleri burada.
 - `docs/kurushane/gizlilik/`: Kuruşhane'nin Türkçe gizlilik politikası. `generate.py` üretir ve site haritasına ekler. Kuruşhane'nin Android otomatik yedeklemesi kapalıdır; bu sayfanın veri akışını Kuruşhane'nin güncel mobil kaynaklarıyla doğrula.
