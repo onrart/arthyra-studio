@@ -8,7 +8,7 @@ GitHub Pages için buildless HTML/CSS/JS sitesi. Yayıncı Arthyra Studio; ana s
 - **3D arayüz (21 Aralık 2026):** dış CDN yok; three.js ve Figtree fontu siteden sunulur (gizlilik metni izleme olmadığını söyler, dışarıya istek ekleme).
   - `docs/assets/3d/scene.js`: ana sayfadaki bakır logo (WebGL). Şekli `logo-path.js`'ten gelir; onu `tools/trace_logo.py` marka logosundan üretir. `three.*.min.js` three 0.180.0, değiştirilmeden kopyalandı.
   - `docs/assets/3d/logo-poster.webp`: WebGL kapalıyken, veri tasarrufunda ve yüklenirken görünen sabit görsel. Malzeme/ışık/`REST` açısı değişirse sahneyi `still: true` ile saydam 1000×1000 yeniden yakala.
-  - `docs/assets/site.js`: sahneyi sayfa yüklendikten sonra açar, telefonları kaydırma/fareyle döndürür. `prefers-reduced-motion` durumunda hareket yok.
+  - `docs/assets/site.js`: sahneyi görselleri beklemeden, dosyaları paralel indirerek açar, telefonları kaydırma/fareyle döndürür. `prefers-reduced-motion` durumunda hareket yok.
   - Telefonlar CSS 3D: `generate.py` `device()`; öne çıkan ekran parçalarının piksel koordinatları `LIFTS` içinde. Ekran görüntüsü değişirse koordinatları da güncelle.
 - `docs/assets/og-image.jpg`: 1200×630 paylaşım önizlemesi; `../marka/arthyra-studio/google-play-ust-bilgi-4096x2304.jpg`'den kırpıldı.
 - `docs/`: GitHub Pages yayın kökü; CSS ve yerel marka görselleri burada.

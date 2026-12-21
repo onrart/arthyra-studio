@@ -13,7 +13,14 @@ if (stage && !navigator.connection?.saveData) {
       console.info('3D sahne açılamadı, sabit görsel kullanılıyor.', error);
     }
   };
-  if (document.readyState === 'complete') load(); else addEventListener('load', load, { once: true });
+  // Zinciri bekletmeden hepsini birlikte indir; görsellerin (load olayı) bitmesi beklenmez.
+  for (const file of ['three.module.min.js', 'three.core.min.js', 'logo-path.js']) {
+    const link = document.createElement('link');
+    link.rel = 'modulepreload';
+    link.href = new URL('3d/' + file, import.meta.url);
+    document.head.append(link);
+  }
+  load();
 }
 
 if (!still) for (const scene of document.querySelectorAll('.scene3d')) {

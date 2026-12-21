@@ -1,6 +1,6 @@
-## 3D arayüz — 21 Aralık 2026 (yerelde, yayınlanmadı)
+## 3D arayüz — 21 Aralık 2026 (yayında)
 
-- Kapsam CHANGELOG'da, dosya haritası AGENTS.md'de. Commit/push yapılmadı; canlı site eski görünümde.
+- Kapsam CHANGELOG'da, dosya haritası AGENTS.md'de. Onur onayıyla `e7e173b` main'e gönderildi; canlıda 7 sayfa ve 3D dosyaları HTTP 200, olmayan yol 404, tüm istekler yalnız arthyrastudio.info'ya, 3D sahne tarayıcıda açıldı. İlk açılış yavaş kaldığı için (17 sn) dosyalar paralel indirilecek şekilde `site.js` ayrıca güncellendi.
 - Doğrulama (yerel, 127.0.0.1:8787): 8 HTML'de etiket dengesi, tek h1/main, benzersiz kimlik ve yerel bağlantılar betikle; masaüstü 1366 px'te ana sayfa, Kuruşhane ve gizlilik, 375 px'te ana sayfa ve Güne Bir Söz gözle, bu iki sayfada yatay taşma yok, konsol temiz. Headless Edge ile WebGL kapalı ve hareket azaltılmış durum ile 404.
 - Sınır: gerçek telefonda performans ve dokunma, Safari/Firefox denenmedi. `og-image.jpg` eski tasarımda.
 
