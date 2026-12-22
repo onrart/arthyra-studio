@@ -18,7 +18,8 @@ GitHub Pages için buildless HTML/CSS/JS sitesi. Yayıncı Arthyra Studio; ana s
 - `docs/gunebirsoz/kaynaklar/`: "Kaynaklar ve lisans" sayfası. `generate.py`, birleşik v3 için Vikisöz sayfa sürümlerini, eser adlarını, tarihî baskıları, bağlantıları ve kullanım dayanaklarını listeler. Eski uygulamalar için v1 atfı sayfada korunur.
 - Ana sayfa `WebSite` yapılandırılmış verisi ve Güne Bir Söz'ün iki gizlilik sayfasına ve kaynaklarına bağlantı içerir. Site haritası canonical URL'leri listeler. Politika tarihi diğer sayfalara uygulanmadığı için site haritasında `lastmod` kullanılmaz.
 - `docs/CNAME`: özel alan adı `arthyrastudio.info`. Silme; üretici dokunmaz. DNS Squarespace'te (GitHub Pages A/AAAA, `www` CNAME, `_github-pages-challenge-onrart` doğrulama TXT); Google Workspace MX/SPF/DKIM/DMARC kayıtlarına dokunma.
-- `GUNCEL_DURUM.md`: güncel durum ve sonraki adım. `docs/` içine koyma; orası herkese açık yayın köküdür.
+- `GUNCEL_DURUM.md`: güncel durum ve sonraki adım. 22 Aralık 2026'dan beri yalnız yerelde (`.gitignore`); depo public olduğu için commit etme, `docs/` içine koyma. Git yedeği yoktur, silme.
+- Bu depoda commit e-postası GitHub noreply adresidir (yerel `git config user.email`). Yeni klonda yeniden ayarla.
 
 Komutlar: `python generate.py` yerel taslak üretir; `python generate.py --publish` iletişim e-postası eksikse durur. `python -m http.server 8787 --bind 127.0.0.1 --directory docs` yerel önizleme.
 
