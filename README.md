@@ -1,10 +1,12 @@
 # Arthyra Studio
 
-Geliştirici tanıtım sayfası ve Güne Bir Söz gizlilik politikası.
+Geliştirici tanıtım sayfası, Güne Bir Söz ve Kuruşhane tanıtımları ile gizlilik politikaları.
 
 Canlı site: https://arthyrastudio.info/ (eski `https://onrart.github.io/arthyra-studio/` adresleri buraya yönlenir)
 
-Google Play gizlilik URL’si: https://arthyrastudio.info/gunebirsoz/gizlilik/ Statik HTML/CSS; üçüncü taraf yazı tipi, analitik veya JavaScript gerektirmez.
+Google Play gizlilik URL’si: https://arthyrastudio.info/gunebirsoz/gizlilik/ 
+
+Statik HTML/CSS/JS. Ana sayfadaki 3D logo three.js kullanır; kütüphane ve Figtree yazı tipi bu siteden sunulur, dış istek ve analitik yoktur. JavaScript kapalıyken sayfalar sabit görsellerle çalışır.
 
 ## Yerel geliştirme
 

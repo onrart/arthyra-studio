@@ -5,6 +5,12 @@
 
 # Değişiklik günlüğü
 
+## 22 Aralık 2026 — Site iyileştirmeleri
+
+- Tablet genişliğinde açılış yazısı logodan ayrıldı, telefonlar büyüdü. Logoya "Çevirmek için sürükle" ipucu eklendi (ilk dokunuşta kaybolur).
+- Gizlilik menüsü iki uygulamayı da listeliyor (ana sayfa ve 404). Alt bilgi, e-posta ve uygulama bağlantılarının dokunma alanı büyüdü.
+- Sayfa simgesi 191 KB yerine 14 KB (`arthyra-icon-128.png`). Paylaşım görseli ve README yeni tasarıma göre yenilendi.
+
 ## 21 Aralık 2026 — 3D arayüz
 
 - Ana sayfa yeniden tasarlandı: marka logosu sürüklenip döndürülebilen gerçek 3D bakır heykel (three.js 0.180.0, siteden sunulur); uygulamalar kendi renklerinde tam genişlik bölümlerde, ekran parçaları öne çıkan CSS 3D telefonlarla. Tanıtım sayfaları aynı telefonları kullanır.

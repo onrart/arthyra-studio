@@ -54,3 +54,12 @@ if (!still) for (const scene of document.querySelectorAll('.scene3d')) {
   });
   area.addEventListener('pointerleave', () => { aim.x = aim.y = 0; queue(); });
 }
+
+// Açılır menü: dışına tıklayınca veya Escape ile kapanır.
+const menu = document.querySelector('.menu');
+if (menu) {
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+}

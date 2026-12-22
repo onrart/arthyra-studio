@@ -10,7 +10,7 @@ GitHub Pages için buildless HTML/CSS/JS sitesi. Yayıncı Arthyra Studio; ana s
   - `docs/assets/3d/logo-poster.webp`: WebGL kapalıyken, veri tasarrufunda ve yüklenirken görünen sabit görsel. Malzeme/ışık/`REST` açısı değişirse sahneyi `still: true` ile saydam 1000×1000 yeniden yakala.
   - `docs/assets/site.js`: sahneyi görselleri beklemeden, dosyaları paralel indirerek açar, telefonları kaydırma/fareyle döndürür. `prefers-reduced-motion` durumunda hareket yok.
   - Telefonlar CSS 3D: `generate.py` `device()`; öne çıkan ekran parçalarının piksel koordinatları `LIFTS` içinde. Ekran görüntüsü değişirse koordinatları da güncelle.
-- `docs/assets/og-image.jpg`: 1200×630 paylaşım önizlemesi; `../marka/arthyra-studio/google-play-ust-bilgi-4096x2304.jpg`'den kırpıldı.
+- `docs/assets/og-image.jpg`: 1200×630 paylaşım önizlemesi (3D logo + ad; `scene.js` `still: true` ile yakalandı). Sayfalarda küçük simge `arthyra-icon-128.png`; 512 px `arthyra-icon.png` eski bağlantılar için durur.
 - `docs/`: GitHub Pages yayın kökü; CSS ve yerel marka görselleri burada.
 - `docs/kurushane/gizlilik/`: Kuruşhane'nin Türkçe gizlilik politikası. `generate.py` üretir ve site haritasına ekler. Kuruşhane'nin Android otomatik yedeklemesi kapalıdır; bu sayfanın veri akışını Kuruşhane'nin güncel mobil kaynaklarıyla doğrula.
 - `docs/gunebirsoz/sozler-v3.json`: güncel birleşik havuz (1.340 korunmuş Vikisöz kaydı + 1.000 eser alıntısı). Yeni uygulama sürümü bu dosyayı indirir; elle düzenleme. `../gunluk-alinti/scripts/build-editorial-catalog.mjs` ardından `build-current-pool.mjs` üretir.

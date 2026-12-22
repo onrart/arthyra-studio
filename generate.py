@@ -38,14 +38,18 @@ def seo(title,description,lang,path,alternates=()):
     links=''.join(f'<link rel="alternate" hreflang="{code}" href="{base}{alt}">' for code,alt in alternates)
     return (f'<link rel="canonical" href="{url}">{links}<meta property="og:type" content="website"><meta property="og:site_name" content="Arthyra Studio">'
             f'<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{url}">'
-            f'<meta property="og:image" content="{base}/assets/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta property="og:image" content="{base}/assets/og-image.jpg?v={version("og-image.jpg")}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             f'<meta property="og:image:alt" content="Arthyra Studio"><meta property="og:locale" content="{"en_US" if lang=="en" else "tr_TR"}"><meta name="twitter:card" content="summary_large_image">')
 
 def head(title,description,prefix='',lang='tr',extra='',theme='#f1f0ee'):
-    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description)}"><meta name="theme-color" content="{theme}"><link rel="icon" type="image/png" href="{prefix}assets/arthyra-icon.png"><link rel="preload" href="{prefix}assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{prefix}assets/site.css?v={CSS_VERSION}">{extra}</head><body>{draft}<a class="skip" href="#main">{'Skip to content' if lang=='en' else 'İçeriğe geç'}</a>"""
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description)}"><meta name="theme-color" content="{theme}"><link rel="icon" type="image/png" href="{prefix}assets/arthyra-icon-128.png"><link rel="preload" href="{prefix}assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{prefix}assets/site.css?v={CSS_VERSION}">{extra}</head><body>{draft}<a class="skip" href="#main">{'Skip to content' if lang=='en' else 'İçeriğe geç'}</a>"""
 
 def brand(prefix=''):
-    return f'<a class="brand" href="{prefix or "./"}" aria-label="Arthyra Studio"><img src="{prefix}assets/arthyra-icon.png" width="43" height="43" alt="">Arthyra <span>Studio</span></a>'
+    return f'<a class="brand" href="{prefix or "./"}" aria-label="Arthyra Studio"><img src="{prefix}assets/arthyra-icon-128.png" width="43" height="43" alt="">Arthyra <span>Studio</span></a>'
+
+def privacy_menu(prefix=''):
+    return (f'<details class="menu"><summary>Gizlilik</summary><div><a href="{prefix}gunebirsoz/gizlilik/">Güne Bir Söz</a>'
+            f'<a href="{prefix}kurushane/gizlilik/">Kuruşhane</a></div></details>')
 
 def footer(prefix='',lang='tr'):
     label='Privacy' if lang=='en' else 'Gizlilik'
@@ -77,9 +81,9 @@ def device(name,alt,prefix='',lifts=True):
 home_title,home_desc='Arthyra Studio — Uygulamalar ve oyunlar','Arthyra Studio’nun projeleri: günlük alıntı uygulaması Güne Bir Söz ve harcama takibi uygulaması Kuruşhane.'
 site_name=json.dumps({'@context':'https://schema.org','@type':'WebSite','name':'Arthyra Studio','url':base+'/'})
 home=head(home_title,home_desc,extra=seo(home_title,home_desc,'tr','/')+f'<script type="application/ld+json">{site_name}</script>{script()}')+f"""
-<div class="over"><header class="wrap header">{brand()}<nav class="nav" aria-label="Ana menü"><a href="#uygulamalar">Projeler</a><a href="gunebirsoz/gizlilik/">Gizlilik</a><a href="#iletisim">İletişim</a></nav></header></div>
+<div class="over"><header class="wrap header">{brand()}<nav class="nav" aria-label="Ana menü"><a href="#uygulamalar">Projeler</a>{privacy_menu()}<a href="#iletisim">İletişim</a></nav></header></div>
 <main id="main"><div class="opening"><section class="wrap hero"><div class="hero-copy"><h1>İyi fikirler, gündelik hayatın içinde.</h1><p class="intro">Ücretsiz uygulamalar ve oyunlar geliştiriyoruz. Sade, özenli ve kullanması keyifli deneyimler için.</p><a class="button" href="#uygulamalar">Projelerimizi keşfedin</a></div></section>
-<div class="stage" id="sahne" data-scene="assets/3d/scene.js?v={version('3d/scene.js')}" aria-hidden="true"><img src="assets/3d/logo-poster.webp?v={version('3d/logo-poster.webp')}" width="1000" height="1000" alt=""></div></div>
+<div class="stage" id="sahne" data-scene="assets/3d/scene.js?v={version('3d/scene.js')}" aria-hidden="true"><img src="assets/3d/logo-poster.webp?v={version('3d/logo-poster.webp')}" width="1000" height="1000" alt=""><p class="hint">Çevirmek için sürükle</p></div></div>
 <div id="uygulamalar">
 <section class="app app--gunebirsoz" aria-labelledby="gunebirsoz-baslik"><div class="wrap"><div><div class="app-header"><img src="assets/gunebirsoz-icon.png" width="76" height="76" alt=""><h2 id="gunebirsoz-baslik">Güne Bir Söz</h2></div><p class="app-lead">Günün alıntısını oku, sevdiklerini sakla ve hatırlatma saatini kendin seç. Cihazındaki koleksiyon internetsiz de yanında; bağlantı olduğunda Türkçe Vikisöz’den derlediğimiz kataloğu yenileyebilirsin.</p><ul class="features"><li>Günlük alıntılar</li><li>Favori koleksiyonu</li><li>Yerel hatırlatmalar</li><li>Ana ekran widget’ı</li></ul><p class="app-status">Ücretsiz · Android · Google Play’de kapalı testte</p><a class="button" href="gunebirsoz/">Uygulamayı incele</a><p class="app-links"><a href="gunebirsoz/gizlilik/">Gizlilik politikası</a><a href="gunebirsoz/privacy/" lang="en">Privacy policy</a><a href="gunebirsoz/kaynaklar/">Kaynaklar ve lisans</a></p></div>
 <div class="scene3d" data-turn="-24"><div class="turn">{device('gunebirsoz-gunun-sozu','Güne Bir Söz uygulamasında Bugün ekranı ve günün alıntısı')}</div></div></div></section>
@@ -306,8 +310,8 @@ sources=head(src_title,src_intro,'../../','tr',seo(src_title,src_intro,'tr','/gu
 (ROOT/'docs/gunebirsoz/kaynaklar/index.html').write_text(sources,encoding='utf-8')
 
 # GitHub Pages serves 404.html for any missing path, so links are root-absolute here.
-notfound=head('Sayfa bulunamadı | Arthyra Studio','Aradığın sayfa bulunamadı.','/','tr','<meta name="robots" content="noindex">')+f"""
-<div class="dark"><header class="wrap header">{brand('/')}<nav class="nav" aria-label="Ana menü"><a href="/#uygulamalar">Uygulamalar</a><a href="/gunebirsoz/gizlilik/">Gizlilik</a><a href="/#iletisim">İletişim</a></nav></header></div>
+notfound=head('Sayfa bulunamadı | Arthyra Studio','Aradığın sayfa bulunamadı.','/','tr','<meta name="robots" content="noindex">'+script('/'))+f"""
+<div class="dark"><header class="wrap header">{brand('/')}<nav class="nav" aria-label="Ana menü"><a href="/#uygulamalar">Uygulamalar</a>{privacy_menu("/")}<a href="/#iletisim">İletişim</a></nav></header></div>
 <main id="main" class="wrap notfound"><p class="eyebrow">404</p><h1>Bu sayfa bulunamadı.</h1><p class="lead">Aradığın adres taşınmış ya da hiç var olmamış olabilir.<br><span lang="en">This page could not be found.</span></p><div class="actions"><a class="button" href="/">Ana sayfaya dön</a><a href="/gunebirsoz/gizlilik/">Güne Bir Söz gizlilik politikası</a><a href="/kurushane/gizlilik/">Kuruşhane gizlilik politikası</a></div></main>
 """+footer('/')
 (ROOT/'docs/404.html').write_text(notfound,encoding='utf-8')

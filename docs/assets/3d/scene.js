@@ -128,6 +128,7 @@ export function mount(host, { still = false } = {}) {
 
   const el = renderer.domElement;
   el.addEventListener('pointerdown', (e) => {
+    host.classList.add('turned'); // ipucu artık gerekmez
     drag = { x: e.clientX, y: e.clientY, sx: spin.x, sy: spin.y };
     el.setPointerCapture(e.pointerId);
   });
