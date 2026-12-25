@@ -29,6 +29,8 @@ base=config['base_url'].rstrip('/')
 if not re.fullmatch(r'https://[a-z0-9.-]+(/[A-Za-z0-9._-]+)*',base):
     raise SystemExit('Invalid base_url')
 KURUSHANE_POLICY='/kurushane/gizlilik/'
+# Google Play'de herkese açık uygulamalar. Yeni uygulama yayımlanınca buraya ekle: durum yazısı ve indirme düğmesi değişir.
+PLAY={'kurushane':'https://play.google.com/store/apps/details?id=com.arthyrastudio.kurushane'}
 PAGES=['/','/gunebirsoz/','/kurushane/','/gunebirsoz/gizlilik/','/gunebirsoz/privacy/','/gunebirsoz/kaynaklar/',KURUSHANE_POLICY]
 POLICY_ALTERNATES=[('tr','/gunebirsoz/gizlilik/'),('en','/gunebirsoz/privacy/'),('x-default','/gunebirsoz/gizlilik/')]
 
@@ -55,6 +57,15 @@ def footer(prefix='',lang='tr'):
     label='Privacy' if lang=='en' else 'Gizlilik'
     path='privacy' if lang=='en' else 'gizlilik'
     return f'<div class="dark"><footer class="wrap footer"><span>© 2026 Arthyra Studio</span><span class="footer-links"><a href="{prefix}gunebirsoz/{path}/">Güne Bir Söz · {label}</a><a href="{prefix}kurushane/gizlilik/">Kuruşhane · {label}</a></span></footer></div></body></html>'
+
+def play_status(slug):
+    return 'Ücretsiz · Android · '+('Google Play Türkiye’de yayında' if slug in PLAY else 'Google Play’de kapalı testte')
+
+def play_actions(slug,href,label):
+    # Yayındaki uygulamada ana düğme mağazaya gider, sayfa içi bağlantı ikinci sıraya iner.
+    if slug not in PLAY:
+        return f'<a class="button" href="{href}">{label}</a>'
+    return f'<p class="actions"><a class="button" href="{escape(PLAY[slug])}">Google Play’den indir</a><a href="{href}">{label}</a></p>'
 
 def script(prefix=''):
     return f'<script type="module" src="{prefix}assets/site.js?v={version("site.js")}"></script>'
@@ -85,9 +96,9 @@ home=head(home_title,home_desc,extra=seo(home_title,home_desc,'tr','/')+f'<scrip
 <main id="main"><div class="opening"><section class="wrap hero"><div class="hero-copy"><h1>İyi fikirler, gündelik hayatın içinde.</h1><p class="intro">Ücretsiz uygulamalar ve oyunlar geliştiriyoruz. Sade, özenli ve kullanması keyifli deneyimler için.</p><a class="button" href="#uygulamalar">Projelerimizi keşfedin</a></div></section>
 <div class="stage" id="sahne" data-scene="assets/3d/scene.js?v={version('3d/scene.js')}" aria-hidden="true"><img src="assets/3d/logo-poster.webp?v={version('3d/logo-poster.webp')}" width="1000" height="1000" alt=""><p class="hint">Çevirmek için sürükle</p></div></div>
 <div id="uygulamalar">
-<section class="app app--gunebirsoz" aria-labelledby="gunebirsoz-baslik"><div class="wrap"><div><div class="app-header"><img src="assets/gunebirsoz-icon.png" width="76" height="76" alt=""><h2 id="gunebirsoz-baslik">Güne Bir Söz</h2></div><p class="app-lead">Günün alıntısını oku, sevdiklerini sakla ve hatırlatma saatini kendin seç. Cihazındaki koleksiyon internetsiz de yanında; bağlantı olduğunda Türkçe Vikisöz’den derlediğimiz kataloğu yenileyebilirsin.</p><ul class="features"><li>Günlük alıntılar</li><li>Favori koleksiyonu</li><li>Yerel hatırlatmalar</li><li>Ana ekran widget’ı</li></ul><p class="app-status">Ücretsiz · Android · Google Play’de kapalı testte</p><a class="button" href="gunebirsoz/">Uygulamayı incele</a><p class="app-links"><a href="gunebirsoz/gizlilik/">Gizlilik politikası</a><a href="gunebirsoz/privacy/" lang="en">Privacy policy</a><a href="gunebirsoz/kaynaklar/">Kaynaklar ve lisans</a></p></div>
+<section class="app app--gunebirsoz" aria-labelledby="gunebirsoz-baslik"><div class="wrap"><div><div class="app-header"><img src="assets/gunebirsoz-icon.png" width="76" height="76" alt=""><h2 id="gunebirsoz-baslik">Güne Bir Söz</h2></div><p class="app-lead">Günün alıntısını oku, sevdiklerini sakla ve hatırlatma saatini kendin seç. Cihazındaki koleksiyon internetsiz de yanında; bağlantı olduğunda Türkçe Vikisöz’den derlediğimiz kataloğu yenileyebilirsin.</p><ul class="features"><li>Günlük alıntılar</li><li>Favori koleksiyonu</li><li>Yerel hatırlatmalar</li><li>Ana ekran widget’ı</li></ul><p class="app-status">{play_status('gunebirsoz')}</p>{play_actions('gunebirsoz','gunebirsoz/','Uygulamayı incele')}<p class="app-links"><a href="gunebirsoz/gizlilik/">Gizlilik politikası</a><a href="gunebirsoz/privacy/" lang="en">Privacy policy</a><a href="gunebirsoz/kaynaklar/">Kaynaklar ve lisans</a></p></div>
 <div class="scene3d" data-turn="-24"><div class="turn">{device('gunebirsoz-gunun-sozu','Güne Bir Söz uygulamasında Bugün ekranı ve günün alıntısı')}</div></div></div></section>
-<section class="app app--kurushane" id="kurushane" aria-labelledby="kurushane-baslik"><div class="wrap"><div><div class="app-header"><img src="assets/kurushane-icon.png" width="76" height="76" alt=""><h2 id="kurushane-baslik">Kuruşhane</h2></div><p class="app-lead">Harcamalarını kaydet, aylık bütçeni planla ve yaklaşan ödemelerini gör. Hesap açman gerekmez; kayıtların telefonunda kalır. Her kuruş yerli yerinde.</p><ul class="features"><li>Harcama ve bütçe takibi</li><li>Ödeme hatırlatmaları</li><li>Ortak harcama paylaşımı</li><li>Ana ekran widget’ı</li></ul><p class="app-status">Ücretsiz · Android · Google Play’de kapalı testte. Ekrandaki veriler örnektir.</p><a class="button" href="kurushane/">Uygulamayı incele</a><p class="app-links"><a href="kurushane/gizlilik/">Gizlilik politikası</a></p></div>
+<section class="app app--kurushane" id="kurushane" aria-labelledby="kurushane-baslik"><div class="wrap"><div><div class="app-header"><img src="assets/kurushane-icon.png" width="76" height="76" alt=""><h2 id="kurushane-baslik">Kuruşhane</h2></div><p class="app-lead">Harcamalarını kaydet, aylık bütçeni planla ve yaklaşan ödemelerini gör. Hesap açman gerekmez; kayıtların telefonunda kalır. Her kuruş yerli yerinde.</p><ul class="features"><li>Harcama ve bütçe takibi</li><li>Ödeme hatırlatmaları</li><li>Ortak harcama paylaşımı</li><li>Ana ekran widget’ı</li></ul><p class="app-status">{play_status('kurushane')}. Ekrandaki veriler örnektir.</p>{play_actions('kurushane','kurushane/','Uygulamayı incele')}<p class="app-links"><a href="kurushane/gizlilik/">Gizlilik politikası</a></p></div>
 <div class="scene3d" data-turn="24"><div class="turn">{device('kurushane-genel-bakis','Kuruşhane genel bakış ekranında örnek harcamalar ve aylık bütçe')}</div></div></div></section>
 </div>
 <section class="wrap principles" id="yaklasim"><h2>Yaklaşımımız</h2><ul><li><h3>Herkes için ücretsiz</h3><p>Uygulamalarımızı ücretsiz sunuyoruz. İyi bir deneyime ulaşmak kolay olsun istiyoruz.</p></li><li><h3>İşe yarayan ayrıntılar</h3><p>Güne Bir Söz’de favorilerini saklayabilir, bildirim saatini seçebilir ve alıntıları paylaşabilirsin.</p></li><li><h3>Ne yaptığımız açık</h3><p>Her uygulamanın veri kullanımını kendi gizlilik sayfasında anlatıyoruz. Bilgiler doğrudan okunabilir, giriş gerekmez.</p></li></ul></section>
@@ -124,8 +135,8 @@ def write_product(slug, name, category, description, features, screenshots, reso
         <h1 id="urun-adi">{escape(name)}</h1>
         <p class="product-category">{escape(category)}</p>
         <p class="intro">{escape(description)}</p>
-        <p class="product-status">Ücretsiz · Android · Google Play’de kapalı testte</p>
-        <a class="button" href="#ozellikler">Özellikleri keşfet</a>
+        <p class="product-status">{play_status(slug)}</p>
+        {play_actions(slug, '#ozellikler', 'Özellikleri keşfet')}
       </div>
       <figure class="product-preview">
         <div class="scene3d" data-turn="-24"><div class="turn">{shots}</div></div>

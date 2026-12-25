@@ -5,6 +5,10 @@
 
 # Değişiklik günlüğü
 
+## 25 Aralık 2026 — Kuruşhane Google Play'de
+
+- Ana sayfa kartı ve tanıtım sayfası "Google Play Türkiye’de yayında" diyor; ana düğme mağaza sayfasına gidiyor, sayfa içi bağlantı yanında duruyor. Yayındaki uygulamalar `generate.py` içindeki `PLAY` sözlüğünde.
+
 ## 22 Aralık 2026 — Site iyileştirmeleri
 
 - Tablet genişliğinde açılış yazısı logodan ayrıldı, telefonlar büyüdü. Logoya "Çevirmek için sürükle" ipucu eklendi (ilk dokunuşta kaybolur).
