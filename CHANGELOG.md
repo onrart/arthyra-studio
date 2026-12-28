@@ -5,6 +5,10 @@
 
 # Değişiklik günlüğü
 
+## 28 Aralık 2026 — Güne Bir Söz Google Play'de
+
+- Ana sayfa kartı ve tanıtım sayfası "Google Play Türkiye’de yayında" diyor; ana düğme mağaza sayfasına gidiyor (`generate.py` → `PLAY`).
+
 ## 25 Aralık 2026 — Kuruşhane Google Play'de
 
 - Ana sayfa kartı ve tanıtım sayfası "Google Play Türkiye’de yayında" diyor; ana düğme mağaza sayfasına gidiyor, sayfa içi bağlantı yanında duruyor. Yayındaki uygulamalar `generate.py` içindeki `PLAY` sözlüğünde.

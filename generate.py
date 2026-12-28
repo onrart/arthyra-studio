@@ -30,7 +30,8 @@ if not re.fullmatch(r'https://[a-z0-9.-]+(/[A-Za-z0-9._-]+)*',base):
     raise SystemExit('Invalid base_url')
 KURUSHANE_POLICY='/kurushane/gizlilik/'
 # Google Play'de herkese açık uygulamalar. Yeni uygulama yayımlanınca buraya ekle: durum yazısı ve indirme düğmesi değişir.
-PLAY={'kurushane':'https://play.google.com/store/apps/details?id=com.arthyrastudio.kurushane'}
+PLAY={'gunebirsoz':'https://play.google.com/store/apps/details?id=com.onrart.gunlukalinti',
+      'kurushane':'https://play.google.com/store/apps/details?id=com.arthyrastudio.kurushane'}
 PAGES=['/','/gunebirsoz/','/kurushane/','/gunebirsoz/gizlilik/','/gunebirsoz/privacy/','/gunebirsoz/kaynaklar/',KURUSHANE_POLICY]
 POLICY_ALTERNATES=[('tr','/gunebirsoz/gizlilik/'),('en','/gunebirsoz/privacy/'),('x-default','/gunebirsoz/gizlilik/')]
 
