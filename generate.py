@@ -73,8 +73,8 @@ def script(prefix=''):
 
 # Ekran görüntülerinden öne çıkan parçalar: (sol, üst, sağ, alt, köşe yarıçapı, yükseklik); 576x1024 piksel üzerinde.
 LIFTS={
-    'gunebirsoz-gunun-sozu':[(19,258,557,554,22,.34)],
-    'kurushane-genel-bakis':[(65,295,517,477,18,.34),(388,26,517,74,12,.1),(63,728,519,880,20,.2)],
+    'gunebirsoz-gunun-sozu':[(20,240,557,823,22,.34)],
+    'kurushane-genel-bakis':[(23,537,553,695,20,.34),(437,52,553,96,12,.1),(24,709,553,851,18,.2)],
 }
 
 def device(name,alt,prefix='',lifts=True):
@@ -90,17 +90,17 @@ def device(name,alt,prefix='',lifts=True):
                  f'background-size:{57600/w:.3f}% {102400/h:.3f}%;background-position:{100*x0/(576-w):.3f}% {100*y0/(1024-h):.3f}%"></i>')
     return f'<div class="device">{slabs}<div class="screen"><img src="{image}" width="576" height="1024" alt="{escape(alt)}"></div>{layers}</div>'
 
-home_title,home_desc='Arthyra Studio — Uygulamalar ve oyunlar','Arthyra Studio’nun projeleri: günlük alıntı uygulaması Güne Bir Söz ve harcama takibi uygulaması Kuruşhane.'
+home_title,home_desc='Arthyra Studio — Uygulamalar ve oyunlar','Arthyra Studio’nun projeleri: günlük alıntı uygulaması Güne Bir Söz ve gelir gider takibi uygulaması Kuruşhane.'
 site_name=json.dumps({'@context':'https://schema.org','@type':'WebSite','name':'Arthyra Studio','url':base+'/'})
 home=head(home_title,home_desc,extra=seo(home_title,home_desc,'tr','/')+f'<script type="application/ld+json">{site_name}</script>{script()}')+f"""
 <div class="over"><header class="wrap header">{brand()}<nav class="nav" aria-label="Ana menü"><a href="#uygulamalar">Projeler</a>{privacy_menu()}<a href="#iletisim">İletişim</a></nav></header></div>
 <main id="main"><div class="opening"><section class="wrap hero"><div class="hero-copy"><h1>İyi fikirler, gündelik hayatın içinde.</h1><p class="intro">Ücretsiz uygulamalar ve oyunlar geliştiriyoruz. Sade, özenli ve kullanması keyifli deneyimler için.</p><a class="button" href="#uygulamalar">Projelerimizi keşfedin</a></div></section>
 <div class="stage" id="sahne" data-scene="assets/3d/scene.js?v={version('3d/scene.js')}" aria-hidden="true"><img src="assets/3d/logo-poster.webp?v={version('3d/logo-poster.webp')}" width="1000" height="1000" alt=""><p class="hint">Çevirmek için sürükle</p></div></div>
 <div id="uygulamalar">
-<section class="app app--gunebirsoz" aria-labelledby="gunebirsoz-baslik"><div class="wrap"><div><div class="app-header"><img src="assets/gunebirsoz-icon.png" width="76" height="76" alt=""><h2 id="gunebirsoz-baslik">Güne Bir Söz</h2></div><p class="app-lead">Günün alıntısını oku, sevdiklerini sakla ve hatırlatma saatini kendin seç. Cihazındaki koleksiyon internetsiz de yanında; bağlantı olduğunda Türkçe Vikisöz’den derlediğimiz kataloğu yenileyebilirsin.</p><ul class="features"><li>Günlük alıntılar</li><li>Favori koleksiyonu</li><li>Yerel hatırlatmalar</li><li>Ana ekran widget’ı</li></ul><p class="app-status">{play_status('gunebirsoz')}</p>{play_actions('gunebirsoz','gunebirsoz/','Uygulamayı incele')}<p class="app-links"><a href="gunebirsoz/gizlilik/">Gizlilik politikası</a><a href="gunebirsoz/privacy/" lang="en">Privacy policy</a><a href="gunebirsoz/kaynaklar/">Kaynaklar ve lisans</a></p></div>
+<section class="app app--gunebirsoz" aria-labelledby="gunebirsoz-baslik"><div class="wrap"><div><div class="app-header"><img src="assets/gunebirsoz-icon.png" width="76" height="76" alt=""><h2 id="gunebirsoz-baslik">Güne Bir Söz</h2></div><p class="app-lead">Her gün yeni bir söz oku, sevdiklerini sakla ve hatırlatma saatini kendin seç. Türkçe veya İngilizce kullanabilirsin; sözler internetsiz de yanında.</p><ul class="features"><li>Türkçe ve İngilizce sözler</li><li>Favori koleksiyonu</li><li>Günlük hatırlatma</li><li>Ana ekran widget’ı</li></ul><p class="app-status">{play_status('gunebirsoz')}</p>{play_actions('gunebirsoz','gunebirsoz/','Uygulamayı incele')}<p class="app-links"><a href="gunebirsoz/gizlilik/">Gizlilik politikası</a><a href="gunebirsoz/privacy/" lang="en">Privacy policy</a><a href="gunebirsoz/kaynaklar/">Kaynaklar ve lisans</a></p></div>
 <div class="scene3d" data-turn="-24"><div class="turn">{device('gunebirsoz-gunun-sozu','Güne Bir Söz uygulamasında Bugün ekranı ve günün alıntısı')}</div></div></div></section>
-<section class="app app--kurushane" id="kurushane" aria-labelledby="kurushane-baslik"><div class="wrap"><div><div class="app-header"><img src="assets/kurushane-icon.png" width="76" height="76" alt=""><h2 id="kurushane-baslik">Kuruşhane</h2></div><p class="app-lead">Harcamalarını kaydet, aylık bütçeni planla ve yaklaşan ödemelerini gör. Hesap açman gerekmez; kayıtların telefonunda kalır. Her kuruş yerli yerinde.</p><ul class="features"><li>Harcama ve bütçe takibi</li><li>Ödeme hatırlatmaları</li><li>Ortak harcama paylaşımı</li><li>Ana ekran widget’ı</li></ul><p class="app-status">{play_status('kurushane')}. Ekrandaki veriler örnektir.</p>{play_actions('kurushane','kurushane/','Uygulamayı incele')}<p class="app-links"><a href="kurushane/gizlilik/">Gizlilik politikası</a></p></div>
-<div class="scene3d" data-turn="24"><div class="turn">{device('kurushane-genel-bakis','Kuruşhane genel bakış ekranında örnek harcamalar ve aylık bütçe')}</div></div></div></section>
+<section class="app app--kurushane" id="kurushane" aria-labelledby="kurushane-baslik"><div class="wrap"><div><div class="app-header"><img src="assets/kurushane-icon.png" width="76" height="76" alt=""><h2 id="kurushane-baslik">Kuruşhane</h2></div><p class="app-lead">Gelirini, harcamanı ve yaklaşan ödemelerini bir arada gör; ay sonuna ne kalacağını önceden bil. Hesap açman gerekmez, kayıtların telefonunda kalır. Her kuruş yerli yerinde.</p><ul class="features"><li>Gelir, gider ve bütçe</li><li>Ödeme hatırlatmaları</li><li>Ortak harcama paylaşımı</li><li>Ana ekran widget’ı</li></ul><p class="app-status">{play_status('kurushane')}. Ekrandaki veriler örnektir.</p>{play_actions('kurushane','kurushane/','Uygulamayı incele')}<p class="app-links"><a href="kurushane/gizlilik/">Gizlilik politikası</a></p></div>
+<div class="scene3d" data-turn="24"><div class="turn">{device('kurushane-genel-bakis','Kuruşhane genel bakış ekranında örnek bakiye, aylık harcama ve ay sonuna kalan tutar')}</div></div></div></section>
 </div>
 <section class="wrap principles" id="yaklasim"><h2>Yaklaşımımız</h2><ul><li><h3>Herkes için ücretsiz</h3><p>Uygulamalarımızı ücretsiz sunuyoruz. İyi bir deneyime ulaşmak kolay olsun istiyoruz.</p></li><li><h3>İşe yarayan ayrıntılar</h3><p>Güne Bir Söz’de favorilerini saklayabilir, bildirim saatini seçebilir ve alıntıları paylaşabilirsin.</p></li><li><h3>Ne yaptığımız açık</h3><p>Her uygulamanın veri kullanımını kendi gizlilik sayfasında anlatıyoruz. Bilgiler doğrudan okunabilir, giriş gerekmez.</p></li></ul></section>
 <div class="closing"><section class="wrap contact" id="iletisim"><div><h2>Bir fikrin veya sorun mu var?</h2><p>Uygulamalar ve gizlilik konuları için bize ulaşabilirsin.</p></div><div class="contact-address">{contact}</div></section></div></main>
@@ -160,33 +160,36 @@ def write_product(slug, name, category, description, features, screenshots, reso
 
 write_product(
     'gunebirsoz', 'Güne Bir Söz', 'Günlük alıntılar ve Android widget',
-    'Her gün yeni bir alıntı oku. Sevdiğin sözleri sakla, yazarları keşfet ve hatırlatma saatini kendin seç.',
+    'Her gün yeni bir söz oku, Türkçe veya İngilizce. Sevdiklerini sakla, yazarları keşfet ve hatırlatma saatini kendin seç.',
     [
-        ('Günün sözü', 'Her gün değişen bir alıntıyla başla. Yazar, söz veya eser adına göre arama yap.'),
-        ('Favori koleksiyonu', 'Sevdiğin sözleri favorilerine ekle, dilediğinde yeniden oku.'),
-        ('Günlük hatırlatma', 'Bildirim saatini seç. Hatırlatmalar telefonunda planlanır.'),
-        ('Ana ekran widget’ı', 'Günün sözünü uygulamayı açmadan Android ana ekranında gör.'),
-        ('Çevrimdışı okuma', 'Cihazındaki koleksiyonu internetsiz oku. Bağlandığında Türkçe Vikisöz’den derlenen kataloğu güncelle.'),
+        ('Günün sözü', 'Her gün değişen bir alıntıyla başla. Kaçırdığın sözler için son günlere dön.'),
+        ('Türkçe ve İngilizce', 'Dilini ilk açılışta veya Ayarlar’dan seç. Her dilin sözleri ve favorileri ayrıdır; birçok sözün diğer dildeki metnini de kartta açabilirsin.'),
+        ('Keşfet ve sakla', 'Yazar, söz veya eser adına göre ara. Sevdiklerini favorilerine ekle.'),
+        ('Bildirim ve widget', 'Günün sözü seçtiğin saatte bildirimle gelsin ya da ana ekranında dursun.'),
+        ('Çevrimdışı okuma', 'Sözler uygulamayla birlikte gelir, internetsiz de okunur. Türkçe koleksiyonu bağlandığında yenileyebilirsin.'),
         ('Metin ve hikâye paylaşımı', 'Alıntıyı metin olarak paylaş veya seçtiğin temayla bir hikâye görseli oluştur.'),
     ],
     [('gunun-sozu', 'Güne Bir Söz uygulamasında Bugün ekranı ve günün alıntısı'),
-     ('kesfet', 'Güne Bir Söz uygulamasında Keşfet ekranı ve yazar listesi')],
+     ('ingilizce', 'Güne Bir Söz uygulamasının İngilizce ekranında Goethe’den bir söz')],
     [('kaynaklar/', 'Kaynaklar ve lisans'), ('privacy/', 'Privacy policy (English)')],
 )
 
 write_product(
-    'kurushane', 'Kuruşhane', 'Kişisel bütçe ve harcama takibi',
-    'Harcamalarını kaydet, aylık bütçeni planla ve yaklaşan ödemelerini gör. Hesap açman gerekmez. Kayıtların telefonunda kalır.',
+    'kurushane', 'Kuruşhane', 'Gelir, gider ve bütçe takibi',
+    'Gelirini, harcamanı ve yaklaşan ödemelerini bir arada gör; ay sonuna ne kalacağını önceden bil. Hesap açman gerekmez, kayıtların telefonunda kalır.',
     [
-        ('Harcama ve bütçe', 'Harcamalarını ve iadelerini kaydet. Kategori bütçeleri belirle, aylık toplamları gör.'),
-        ('Abonelik ve ödemeler', 'Fatura, taksit ve abonelikleri planla. Yaklaşan ödemeler için hatırlatma ayarla.'),
-        ('Ortak harcamalar', 'Aile veya ev arkadaşların için cihazında profiller oluştur, harcamayı paylaştır.'),
-        ('Ana ekran widget’ı', 'Bu ayki harcamanı ve sıradaki ödemeleri ana ekrandan takip et.'),
-        ('Birikim takibi', 'Varlıklarını kaydet, maliyet ve değerlerini karşılaştır. Hisse ve fon fiyatlarını kendin girebilirsin.'),
-        ('CSV ve şifreli yedek', 'Hareketleri CSV ile içe veya dışa aktar. Cihaz değiştirirken kayıtlarını parolalı yedekle taşı.'),
+        ('Gelir ve gider', 'Gelirini, harcamalarını ve iadelerini kaydet. Planladığın ödemeler düşülünce ay sonuna ne kalacağını gör.'),
+        ('Para ve borç', 'Elindeki parayı ve borcunu bir kez gir, güncel bakiyeni takip et. Kart ödemelerini borcundan düşebilirsin.'),
+        ('Kategori bütçeleri', 'Market, ulaşım ve diğer kategorilere aylık sınır koy, yaklaştığında uyarı gör.'),
+        ('Fatura ve abonelikler', 'Fatura, taksit ve aboneliklerini planla. Ödeme gününden önce hatırlatma al.'),
+        ('Dövizli harcamalar', 'Dolar, euro, sterlin veya İsviçre frangı ile kaydet. Güncel kur kendiliğinden gelir, istersen elle yaz.'),
+        ('Ortak harcamalar', 'Ailen veya ev arkadaşların için kişiler ekle, harcamayı bölüş. Kişiler yalnız senin telefonunda durur.'),
+        ('Birikim takibi', 'Altın ve dövizini güncel fiyatla izle, maliyetiyle karşılaştır. Hisse ve fon fiyatlarını kendin girersin.'),
+        ('Ana ekran widget’ı', 'Bu ayki harcamanı ve sıradaki ödemelerini uygulamayı açmadan ana ekranında gör.'),
+        ('Yedek ve gizlilik', 'Uygulamayı kilitle, kayıtlarını parolalı dosyayla yedekle veya CSV olarak dışa aktar. Türkçe ve İngilizce kullanılır.'),
     ],
-    [('genel-bakis', 'Kuruşhane genel bakış ekranında örnek harcamalar ve aylık bütçe'),
-     ('odemeler', 'Kuruşhane ödeme ekranında örnek faturalar ve abonelikler')],
+    [('genel-bakis', 'Kuruşhane genel bakış ekranında örnek bakiye, aylık harcama ve ay sonuna kalan tutar'),
+     ('hareketler', 'Kuruşhane hareketler ekranında örnek gelir, dövizli abonelik ve ortak harcamalar')],
 )
 
 tr=[

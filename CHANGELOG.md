@@ -5,6 +5,11 @@
 
 # Değişiklik günlüğü
 
+## 28 Aralık 2026 — Tanıtım metinleri ve ekranlar
+
+- Güne Bir Söz 1.1.8 (Türkçe ve İngilizce) ve Kuruşhane 1.0.6 (gelir, para ve borç, dövizli harcama, uygulama kilidi) özelliklerine göre metinler yenilendi.
+- Ekranlar yayındaki sürümlerden, kurgusal verilerle yeniden çekildi. İkinci telefonlar artık İngilizce ekranı ve Hareketler'i gösteriyor; `gunebirsoz-kesfet.webp` ve `kurushane-odemeler.webp` kaldırıldı.
+
 ## 28 Aralık 2026 — Güne Bir Söz Google Play'de
 
 - Ana sayfa kartı ve tanıtım sayfası "Google Play Türkiye’de yayında" diyor; ana düğme mağaza sayfasına gidiyor (`generate.py` → `PLAY`).
